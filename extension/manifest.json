@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "BlockIt",
+  "version": "0.2.0",
+  "description": "Keeps only what is worth your time. You write the rule, and the AI runs on this computer.",
+  "minimum_chrome_version": "137",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["https://i.ytimg.com/*", "https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html" },
+  "content_scripts": [
+    { "matches": ["https://www.youtube.com/*"], "js": ["content.js"], "css": ["content.css"], "run_at": "document_start" }
+  ],
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" }
+}

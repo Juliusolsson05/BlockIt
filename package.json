@@ -1,0 +1,19 @@
+{
+  "name": "blockit",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.js",
+    "bench": "node scripts/bench.mjs",
+    "live": "node scripts/live.mjs",
+    "hold": "node scripts/hold.mjs"
+  },
+  "devDependencies": {
+    "@huggingface/tokenizers": "^0.3.0",
+    "esbuild": "^0.28.2",
+    "onnxruntime-web": "^1.31.1",
+    "puppeteer-core": "^26.3.0"
+  }
+}
