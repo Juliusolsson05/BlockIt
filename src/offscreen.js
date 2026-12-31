@@ -2,14 +2,15 @@
 // down after 30 idle seconds, which would mean reloading the model all the time.
 import * as ort from 'onnxruntime-web/jspi';
 import { Tokenizer } from '@huggingface/tokenizers';
-import { parseRule, expandRule } from './rule.js';
+import { parseRule, expandRule, splitQuality } from './rule.js';
+import quality from './quality.json';
 
 ort.env.wasm.wasmPaths = chrome.runtime.getURL('ort/');
 ort.env.wasm.numThreads = 1;
 
 const IMAGE = 256, TOKENS = 77;
 // Picked with `npm run bench` on real titles; see test/videos.json.
-const CUTOFF = { show: 1.5, hide: 0 };
+const CUTOFF = { show: 1.5, hide: 0, quality: 0 };
 const THUMBNAIL_WEIGHT = 1;
 
 let models, failure;
@@ -73,21 +74,24 @@ async function embedThumbnails(ids) {
 }
 
 const rules = new Map();
-function compileRule(text) {
-  if (!rules.has(text)) rules.set(text, (async () => {
-    const { show, hide, others } = expandRule(parseRule(text));
+function compileRule(kind, text) {
+  const key = `${kind}\n${text}`;
+  if (!rules.has(key)) rules.set(key, (async () => {
+    const parsed = parseRule(text);
+    const topics = kind === 'post' ? splitQuality(parsed) : parsed;
+    const { show, hide, others } = expandRule(topics);
     const wanted = show.length > 0;
     // With something to show, hidden topics simply join the competition.
     const target = wanted ? show : hide, against = wanted ? [...others, ...hide] : others;
     const all = [...target, ...against];
     const split = (e) => ({ target: e.slice(0, target.length), against: e.slice(target.length) });
     return {
-      wanted, empty: !target.length,
-      title: split(await embedTexts(all.map((t) => `a video about ${t}`))),
-      thumbnail: split(await embedTexts(all.map((t) => `a YouTube thumbnail about ${t}`))),
+      wanted, empty: !target.length, quality: Boolean(topics.quality),
+      text: split(await embedTexts(all.map((t) => `a ${kind} about ${t}`))),
+      thumbnail: kind === 'video' && split(await embedTexts(all.map((t) => `a YouTube thumbnail about ${t}`))),
     };
   })());
-  return rules.get(text);
+  return rules.get(key);
 }
 
 function closeness(vector, { target, against }) {
@@ -99,20 +103,31 @@ function closeness(vector, { target, against }) {
   return total(target) - total(against);
 }
 
-const known = new Map();
-async function judge(ruleText, videos) {
-  const rule = await compileRule(ruleText);
-  const key = (v) => `${ruleText}\n${v.id}\n${v.title}`;
-  const fresh = videos.filter((v) => !known.has(key(v)));
-  if (fresh.length && !rule.empty) {
-    const titles = await embedTexts(fresh.map((v) => v.title));
-    const thumbnails = await embedThumbnails(fresh.map((v) => v.id));
-    fresh.forEach((v, i) => {
-      const score = closeness(titles[i], rule.title) + (thumbnails[i] ? THUMBNAIL_WEIGHT * closeness(thumbnails[i], rule.thumbnail) : 0);
-      known.set(key(v), { score, ok: rule.wanted ? score > CUTOFF.show : score <= CUTOFF.hide });
-    });
+// How much a post teaches. Topic wording cannot measure this, so it is a small
+// trained layer; see scripts/train_quality.py.
+const knowledge = (vector) => quality.weights.reduce((sum, w, i) => sum + w * vector[i], quality.bias);
+
+function verdict(rule, text, thumbnail) {
+  if (rule.quality) {
+    const score = knowledge(text);
+    if (score <= CUTOFF.quality || rule.empty) return { score, ok: score > CUTOFF.quality };
   }
-  return videos.map((v) => ({ id: v.id, ...(known.get(key(v)) || { ok: true, score: 0 }) }));
+  if (rule.empty) return { score: 0, ok: true };
+  const score = closeness(text, rule.text) + (thumbnail ? THUMBNAIL_WEIGHT * closeness(thumbnail, rule.thumbnail) : 0);
+  return { score, ok: rule.wanted ? score > CUTOFF.show : score <= CUTOFF.hide };
+}
+
+const known = new Map();
+async function judge(kind, ruleText, items) {
+  const rule = await compileRule(kind, ruleText);
+  const key = (item) => `${kind}\n${ruleText}\n${item.id}\n${item.text}`;
+  const fresh = items.filter((item) => !known.has(key(item)));
+  if (fresh.length) {
+    const texts = await embedTexts(fresh.map((item) => item.text));
+    const thumbnails = kind === 'video' ? await embedThumbnails(fresh.map((item) => item.id)) : [];
+    fresh.forEach((item, i) => known.set(key(item), verdict(rule, texts[i], thumbnails[i])));
+  }
+  return items.map((item) => ({ id: item.id, ...known.get(key(item)) }));
 }
 
 // One batch on the GPU at a time: a session cannot run two inputs at once.
@@ -122,7 +137,7 @@ chrome.runtime.onMessage.addListener((message, _sender, reply) => {
   if (failure) return reply({ error: failure });
   if (!models) return reply({ loading: true });
   if (message.type === 'status') return reply({ ready: true });
-  queue = queue.then(() => judge(message.rule, message.videos)).then(
+  queue = queue.then(() => judge(message.kind, message.rule, message.items)).then(
     (verdicts) => reply({ verdicts }),
     (e) => { console.error(e); reply({ error: String(e?.message || e) }); },
   );

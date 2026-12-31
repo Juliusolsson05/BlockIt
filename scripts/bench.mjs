@@ -14,7 +14,7 @@ for (const set of JSON.parse(fs.readFileSync('test/videos.json'))) {
   const videos = [...set.show, ...set.hide], scores = [], oks = [];
   t = performance.now();
   for (let i = 0; i < videos.length; i += 12) {
-    const { verdicts } = await ask(page, { type: 'judge', rule: set.rule, videos: videos.slice(i, i + 12) });
+    const { verdicts } = await ask(page, { type: 'judge', kind: 'video', rule: set.rule, items: videos.slice(i, i + 12).map((v) => ({ id: v.id, text: v.title })) });
     for (const v of verdicts) { scores.push(v.score); oks.push(v.ok); }
   }
   const ms = (performance.now() - t) / videos.length, n = set.show.length;

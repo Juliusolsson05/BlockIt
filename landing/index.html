@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BlockIt</title>
+<meta name="claude:search" content="BlockIt, a Chrome extension that hides slop on YouTube and X with a small AI model on your own computer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root { --yellow: #f6bd16; --ink: #1e1a45; --paper: #fff; --mist: #ecebf5; --soft: #565278; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; }
+h1, h2, p, ul, ol { margin: 0; padding: 0; }
+h1, h2 { font-weight: 850; font-stretch: 118%; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(40px, 5.6vw, 76px); }
+h2 { font-size: clamp(30px, 3.6vw, 46px); }
+h3 { margin: 0 0 12px; font-size: 21px; font-weight: 750; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+
+.top { background: var(--yellow); padding-bottom: 72px; }
+nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; font-weight: 600; }
+.name { font-weight: 900; font-stretch: 125%; font-size: 22px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 32px; }
+.hero p { max-width: 34em; margin: 24px 0 32px; font-size: 20px; }
+.get { display: inline-block; padding: 15px 24px; background: var(--ink); color: #fff; border-radius: 6px; font-weight: 700; text-decoration: none; }
+.get:hover { background: #342e70; }
+
+.feed { background: var(--paper); border-radius: 10px; padding: 20px; }
+.rule { padding-bottom: 14px; font-size: 16px; }
+.rule b { display: block; }
+.feed li { position: relative; list-style: none; height: 50px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 14px; border-radius: 4px; background: var(--mist); font-size: 16px; overflow: hidden; }
+.feed li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.feed time { flex: none; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.cover { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; background: var(--ink); color: #fff; transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
+.feed.off .cover { transform: translateX(-101%); }
+.hold { position: relative; width: 100%; min-height: 54px; margin-top: 16px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hold i { position: absolute; inset: 0; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
+.hold span { position: relative; font-variant-numeric: tabular-nums; }
+
+section { padding: 96px 0; }
+.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 44px; }
+.sites li { list-style: none; padding: 11px 0; border-top: 1px solid #d5d3e6; }
+
+.limits { background: var(--ink); color: #fff; }
+.limits :focus-visible { outline-color: var(--yellow); }
+.limit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; align-items: center; margin-top: 48px; }
+.limit p { color: #cfcce6; }
+.limit h3 { margin-bottom: 4px; }
+.units { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; }
+.units i { height: 44px; background: var(--yellow); border-radius: 2px; }
+
+.results { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; }
+.results p { max-width: 32em; margin-top: 18px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 15px 12px 15px 0; text-align: left; border-bottom: 1px solid #d5d3e6; vertical-align: top; }
+th { font-weight: 650; }
+.note { color: var(--soft); font-size: 16px; }
+
+.install { background: var(--mist); }
+ol { counter-reset: s; margin-top: 36px; max-width: 760px; }
+ol li { list-style: none; counter-increment: s; position: relative; padding: 0 0 28px 48px; }
+ol li::before { content: counter(s); position: absolute; left: 0; top: 0; font-weight: 850; font-size: 22px; line-height: 1.25; }
+pre { margin: 12px 0 0; padding: 16px; overflow-x: auto; background: var(--ink); color: #fff; border-radius: 6px; font: 15px/1.6 ui-monospace, Menlo, monospace; }
+footer { padding: 32px 0 48px; color: var(--soft); font-size: 16px; }
+
+@media (max-width: 860px) {
+  .hero, .sites, .limit, .results { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 40px; padding-top: 12px; }
+  section { padding: 68px 0; }
+  .top { padding-bottom: 48px; }
+  .units { gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <nav><span class="name">BlockIt</span><a href="https://github.com/Juliusolsson05/BlockIt">GitHub</a></nav>
+    <div class="hero">
+      <div>
+        <h1>Keep the good stuff.<br>Block the slop.</h1>
+        <p>BlockIt is a Chrome extension for YouTube and X. You write what you want to see. A small AI model on your own computer hides everything else.</p>
+        <a class="get" href="#install">Install BlockIt</a>
+      </div>
+      <div class="feed" id="feed">
+        <div class="rule"><b>Your rule</b>No slop, only content relevant for business</div>
+        <ul id="list"></ul>
+        <button class="hold" id="hold" type="button"><i></i><span>Hold 20 seconds to turn off</span></button>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="wrap">
+      <h2>What disappears</h2>
+      <div class="sites">
+        <div><h3>On YouTube</h3><ul>
+          <li>Videos that do not fit your rule, judged by title and thumbnail</li>
+          <li>All Shorts</li>
+          <li>Videos under 10 minutes</li>
+          <li>Suggestions beside and after a video</li>
+          <li>Comments, mixes, Explore and Gaming</li>
+        </ul></div>
+        <div><h3>On X</h3><ul>
+          <li>Posts that teach you nothing: bait, memes, outrage, giveaways</li>
+          <li>Posts with no text</li>
+          <li>Ads</li>
+          <li>Trends and Explore</li>
+          <li>Who to follow</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+  <section class="limits">
+    <div class="wrap">
+      <h2>Made to be hard to cheat</h2>
+      <div class="limit"><div><h3>The feed ends after 24 items</h3><p>Enough to find one good thing. Then there is nothing left to scroll.</p></div><div class="units" data-n="24" aria-hidden="true"></div></div>
+      <div class="limit"><div><h3>Leaving a video takes 10 seconds</h3><p>A countdown runs before the page changes. You can change your mind and keep watching.</p></div><div class="units" data-n="10" aria-hidden="true"></div></div>
+      <div class="limit"><div><h3>Turning it off takes 20 seconds</h3><p>You have to hold the button the whole time. Let go early and it starts over.</p></div><div class="units" data-n="20" aria-hidden="true"></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap results">
+      <div><h2>How often it is right</h2><p>Tested on videos and posts it had not seen before. It is better at YouTube than at X, where some slop still gets through.</p></div>
+      <div>
+        <table>
+          <thead><tr><th scope="col">Site</th><th scope="col">Good ones kept</th><th scope="col">Slop hidden</th></tr></thead>
+          <tbody><tr><th scope="row">YouTube</th><td>38 of 40</td><td>49 of 49</td></tr><tr><th scope="row">X</th><td>4 of 5</td><td>36 of 44</td></tr></tbody>
+        </table>
+        <p class="note">Small tests, labelled by the AI that helped build BlockIt. The X posts come from a public collection of older posts and have since been used to train the filter.</p>
+      </div>
+    </div>
+  </section>
+  <section class="install" id="install">
+    <div class="wrap">
+      <h2>Install it</h2>
+      <ol>
+        <li>Download and build it. You need Node 20 or newer.
+<pre tabindex="0">git clone https://github.com/Juliusolsson05/BlockIt.git
+cd BlockIt
+npm install
+npm run build</pre></li>
+        <li>Open <b>chrome://extensions</b> and turn on Developer mode.</li>
+        <li>Click “Load unpacked” and pick the <b>extension</b> folder.</li>
+      </ol>
+      <p>It takes about 70 MB and needs Chrome 137 or newer. The AI runs on your graphics card, so nothing you read or watch is sent to an AI service.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">BlockIt uses MobileCLIP-S0 by Apple, for non-commercial research use only. It is not made or endorsed by Apple, YouTube or X.</div></footer>
+<script>
+const ITEMS = [
+  ['I ate only gas station food for 7 days', '18:20', 'Not about business'],
+  ['How we priced our first product', '24:51'],
+  ['Wait for the end 😳', '0:31', 'Short'],
+  ['You will not believe what they said', '12:06', 'Not about business'],
+  ['One quick sales tip', '4:10', 'Under 10 minutes'],
+  ['Why most small shops run out of cash', '31:07'],
+  ['Ranking every energy drink', '22:45', 'Not about business'],
+];
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || '' });
+for (const [title, length, why] of ITEMS) {
+  const li = el('li', '');
+  li.append(el('span', title), el('time', length));
+  if (why) li.append(el('div', 'Blocked: ' + why.toLowerCase(), 'cover'));
+  document.getElementById('list').append(li);
+}
+for (const row of document.querySelectorAll('.units')) for (let i = 0; i < row.dataset.n; i++) row.append(el('i', ''));
+
+const HOLD = 20000, feed = document.getElementById('feed'), button = document.getElementById('hold');
+const [bar, label] = button.children;
+let frame = 0, off = false;
+function rest() {
+  cancelAnimationFrame(frame); frame = 0;
+  bar.style.transform = 'scaleX(0)';
+  label.textContent = off ? 'Turn on' : 'Hold 20 seconds to turn off';
+}
+function set(next) { off = next; feed.classList.toggle('off', off); rest(); }
+let justTurnedOff = false;
+function press() {
+  if (off || frame) return;
+  const start = performance.now();
+  const tick = () => {
+    const t = performance.now() - start;
+    if (t >= HOLD) { justTurnedOff = true; return set(true); }
+    bar.style.transform = `scaleX(${t / HOLD})`;
+    label.textContent = `Keep holding: ${Math.ceil((HOLD - t) / 1000)}`;
+    frame = requestAnimationFrame(tick);
+  };
+  tick();
+}
+// The release that ends the hold is also a click, and must not turn it straight on again.
+function release() { if (frame) rest(); setTimeout(() => { justTurnedOff = false; }); }
+button.addEventListener('pointerdown', (e) => { if (e.button === 0) { button.setPointerCapture(e.pointerId); press(); } });
+for (const type of ['pointerup', 'pointercancel', 'blur']) button.addEventListener(type, release);
+button.addEventListener('keydown', (e) => { if (!off && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); press(); } else if (justTurnedOff) e.preventDefault(); });
+button.addEventListener('keyup', (e) => { if (justTurnedOff) e.preventDefault(); release(); });
+button.addEventListener('click', () => { if (off && !justTurnedOff) set(false); });
+button.addEventListener('contextmenu', (e) => e.preventDefault());
+</script>
+</body>
+</html>

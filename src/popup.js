@@ -4,15 +4,29 @@ import { parseRule } from './rule.js';
 const $ = (id) => document.getElementById(id);
 let saved;
 
-function draw() {
-  const { show, hide } = parseRule($('rule').value);
+const FIELDS = ['rule', 'postRule', 'minMinutes', 'leaveSeconds', 'feedLimit', 'hideExtras'];
+
+function read(name) {
+  const field = $(name);
+  if (field.type === 'checkbox') return field.checked;
+  return field.type === 'number' ? Number(field.value) : field.value.trim();
+}
+
+// Shows how a rule was understood, because a misread rule would hide the wrong things.
+function explain(name) {
+  const { show, hide } = parseRule(read(name));
+  const line = (text) => Object.assign(document.createElement('div'), { textContent: text });
   const understood = show.length + hide.length > 0;
-  const line = (label, list) => Object.assign(document.createElement('div'), { textContent: `${label}: ${list.join(', ')}` });
-  $('meaning').replaceChildren(...(understood
-    ? [line('Shows', show.length ? show : ['everything else']), ...(hide.length ? [line('Hides', hide)] : [])]
-    : [Object.assign(document.createElement('div'), { textContent: 'Name at least one topic to show or hide.' })]));
-  const changed = $('rule').value.trim() !== saved.rule || Number($('minutes').value) !== saved.minMinutes;
-  $('save').disabled = !understood || !changed || !$('minutes').validity.valid || $('minutes').value === '';
+  $(`${name}-meaning`).replaceChildren(...(understood
+    ? [line(`Shows: ${show.join(', ') || 'everything else'}`), ...(hide.length ? [line(`Hides: ${hide.join(', ')}`)] : [])]
+    : [line('Name at least one topic to show or hide.')]));
+  return understood;
+}
+
+function draw() {
+  const understood = ['rule', 'postRule'].map(explain).every(Boolean);
+  const changed = FIELDS.some((name) => read(name) !== saved[name]);
+  $('save').disabled = !understood || !changed || !$('form').checkValidity();
 }
 
 async function refresh() {
@@ -20,7 +34,6 @@ async function refresh() {
   $('state').textContent = saved.enabled ? 'Filter is on' : 'Filter is off';
   $('off').hidden = !saved.enabled;
   $('on').hidden = saved.enabled;
-  draw();
 }
 
 let hold;
@@ -54,11 +67,13 @@ $('on').addEventListener('click', () => chrome.storage.local.set({ enabled: true
 $('form').addEventListener('input', draw);
 $('form').addEventListener('submit', (e) => {
   e.preventDefault();
-  chrome.storage.local.set({ rule: $('rule').value.trim(), minMinutes: Number($('minutes').value) });
+  chrome.storage.local.set(Object.fromEntries(FIELDS.map((name) => [name, read(name)])));
 });
-chrome.storage.onChanged.addListener(() => { stopHold(); refresh(); });
+chrome.storage.onChanged.addListener(() => { stopHold(); refresh().then(draw); });
 
 await refresh();
-$('rule').value = saved.rule;
-$('minutes').value = saved.minMinutes;
+for (const name of FIELDS) {
+  if ($(name).type === 'checkbox') $(name).checked = saved[name];
+  else $(name).value = saved[name];
+}
 draw();

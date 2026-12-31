@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRule } from '../src/rule.js';
+import { parseRule, splitQuality } from '../src/rule.js';
 
 // Getting show and hide the wrong way round would hide exactly what the user asked for.
 for (const [rule, show, hide] of [
@@ -12,3 +12,8 @@ for (const [rule, show, hide] of [
   ['machine learning, but no hype', ['machine learning'], ['hype']],
   ['please', [], []],
 ]) test(rule, () => assert.deepEqual(parseRule(rule), { show, hide }));
+
+test('quality words are not mistaken for topics on X', () => {
+  assert.deepEqual(splitQuality(parseRule('Only interesting posts that share knowledge. No slop')), { quality: true, show: [], hide: [] });
+  assert.deepEqual(splitQuality(parseRule('Only startups and economics, no politics')), { quality: false, show: ['startups', 'economics'], hide: ['politics'] });
+});

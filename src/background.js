@@ -13,8 +13,8 @@ chrome.runtime.onInstalled.addListener(async () => {
   await chrome.storage.local.set({ ...DEFAULTS, ...(await chrome.storage.local.get()) });
   ensureModel();
   // Chrome does not add an extension to pages that are already open, so an open
-  // YouTube tab would look as if the filter did nothing.
-  for (const tab of await chrome.tabs.query({ url: 'https://www.youtube.com/*' })) chrome.tabs.reload(tab.id);
+  // tab would look as if the filter did nothing.
+  for (const tab of await chrome.tabs.query({ url: ['https://www.youtube.com/*', 'https://x.com/*'] })) chrome.tabs.reload(tab.id);
 });
 
 chrome.runtime.onMessage.addListener((message, sender) => {

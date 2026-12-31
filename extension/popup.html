@@ -9,10 +9,10 @@
   h1 { margin: 0 0 14px; font-size: 16px; }
   label { display: block; margin-bottom: 6px; font-weight: 600; }
   textarea, input { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; padding: 9px 10px; }
-  textarea { height: 84px; resize: vertical; }
-  .minutes { display: flex; align-items: center; justify-content: space-between; margin: 14px 0; }
-  .minutes label { margin: 0; } .minutes input { width: 70px; text-align: right; }
-  #meaning { margin: 8px 0 0; color: var(--soft); font-size: 13px; } #meaning div { overflow-wrap: anywhere; }
+  textarea { height: 54px; resize: vertical; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 7px 0; }
+  .row label { margin: 0; font-weight: 400; } .row input { flex: none; width: 70px; text-align: right; } .row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--go); }
+  .meaning { margin: 4px 0 10px; color: var(--soft); font-size: 13px; } .meaning div { overflow-wrap: anywhere; }
   button { width: 100%; min-height: 40px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
   #save { background: var(--go); color: var(--paper); } #save:disabled { background: transparent; border-color: var(--line); color: var(--soft); cursor: default; }
   #off { position: relative; overflow: hidden; margin-top: 10px; background: transparent; border-color: var(--stop); color: var(--stop); user-select: none; touch-action: none; }
@@ -22,10 +22,16 @@
 </style>
 <h1 id="state">BlockIt</h1>
 <form id="form">
-  <label for="rule">What do you want to see?</label>
+  <label for="rule">What do you want to see on YouTube?</label>
   <textarea id="rule" spellcheck="false"></textarea>
-  <div id="meaning" aria-live="polite"></div>
-  <div class="minutes"><label for="minutes">Shortest video, in minutes</label><input id="minutes" type="number" min="0" max="600"></div>
+  <div class="meaning" id="rule-meaning" aria-live="polite"></div>
+  <label for="postRule">What do you want to see on X?</label>
+  <textarea id="postRule" spellcheck="false"></textarea>
+  <div class="meaning" id="postRule-meaning" aria-live="polite"></div>
+  <div class="row"><label for="minMinutes">Shortest video, in minutes</label><input id="minMinutes" type="number" min="0" max="600" required></div>
+  <div class="row"><label for="leaveSeconds">Wait to leave a video, in seconds</label><input id="leaveSeconds" type="number" min="0" max="120" required></div>
+  <div class="row"><label for="feedLimit">Items before the feed ends</label><input id="feedLimit" type="number" min="1" max="500" required></div>
+  <div class="row"><label for="hideExtras">Hide suggestions, trends and comments</label><input id="hideExtras" type="checkbox"></div>
   <button id="save" disabled>Save</button>
 </form>
 <button id="off" hidden><i></i><span>Hold 20 seconds to turn off</span></button>

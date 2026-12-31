@@ -26,10 +26,14 @@ const GROUPS = {
 // is closer to the wanted topics than to all of these.
 const ALTERNATIVES = { gaming: 'gaming', sports: 'sports', '': 'music', comedy: 'comedy', vlog: 'a vlog', animals: 'animals', food: 'food', movies: 'a movie', gossip: 'celebrities', beauty: 'beauty', business: 'business', learning: 'science' };
 
+// Words about how good something is, not what it is about. On X these switch on
+// the layer trained to tell knowledge from slop.
+const QUALITY = /\b(slop|junk|clickbait|brainrot|knowledge|insight\w*|interesting|useful|great|good|smart|quality|informative|valuable|teach\w*|learn\w*|educational)\b/;
+
 const NEGATIVE = String.raw`(?:do not|don'?t|dont|never)(?: (?:want|show|like|need|care))?(?: me)?(?: to)?(?: (?:see|watch|about))?|not interested in|no more|no|not|without|hide|remove|block|avoid|skip|exclude|except(?: for)?|filter out`;
 const POSITIVE = String.raw`only|just|show me|show|i want|i like|i love|want|keep|focus on|allow|but`;
 const CUE = new RegExp(String.raw`\b(?:(${NEGATIVE})|(${POSITIVE}))\b`, 'g');
-const FILLER = /\b(i|me|my|to|see|watch|want|like|any|all|the|a|an|of|for|on|about|is|are|that|which|relevant|related|content|contents|videos?|clips?|stuff|things?|channels?|youtube|please|really|other|kind|type|only|just|with|in)\b/g;
+const FILLER = /\b(i|me|my|to|see|watch|want|like|any|all|the|a|an|of|for|on|about|is|are|that|which|relevant|related|content|contents|videos?|clips?|posts?|tweets?|threads?|shares?|sharing|more|stuff|things?|channels?|youtube|please|really|other|kind|type|only|just|with|in)\b/g;
 
 export function parseRule(text) {
   const clean = text.toLowerCase().replace(/[’]/g, "'").replace(/\s+/g, ' ').trim();
@@ -52,6 +56,11 @@ export function parseRule(text) {
   }
   take(clean.slice(from), polarity);
   return { show: [...show], hide: [...hide] };
+}
+
+export function splitQuality({ show, hide }) {
+  const topic = (t) => !QUALITY.test(t);
+  return { quality: [...show, ...hide].some((t) => !topic(t)), show: show.filter(topic), hide: hide.filter(topic) };
 }
 
 export function expandRule(parsed) {
