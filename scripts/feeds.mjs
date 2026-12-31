@@ -8,6 +8,8 @@ const { knowledge, slop } = JSON.parse(readFileSync('test/posts.json'));
 const videos = JSON.parse(readFileSync('test/videos.json'))[0].show;
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const { browser } = await openWithExtension({ headless: true, defaultViewport: { width: 1300, height: 900 } });
+// Installing reloads open tabs, which would interrupt a page that is just opening.
+await wait(1500);
 
 async function open(url, body, script) {
   const page = await browser.newPage();
