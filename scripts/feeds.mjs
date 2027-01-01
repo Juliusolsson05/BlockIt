@@ -40,11 +40,18 @@ const xPage = await open('https://x.com/home', `
     return '<div data-testid="cellInnerDiv">' + (n % 10 === 9 ? '<div data-testid="placementTracking">' + article + '</div>' : article) + '</div>'; }`, byPosition));
 
 // The page X is moving to, copied from a public profile in January 2027.
-const newX = await open('https://x.com/home', '<nav><a href="/explore" data-testid="AppTabBar_Explore_Link">Explore</a></nav><input id="search"><ul id="list"></ul>',
+const newX = await open('https://x.com/home', '<nav><a href="/explore" data-testid="AppTabBar_Explore_Link">Explore</a></nav><main><ul id="list"></ul></main><div><div><input id="search"></div><div><div><h2><span>Today’s News</span></h2><p>News</p></div></div><section id="trends"><div>What’s happening</div><p>Trend</p></section><div id="follow"><h2>Who to follow</h2></div></div>',
   `const posts = ${JSON.stringify(posts).replaceAll('<', '\\u003c')};` + endless(`(n) => {
     setTimeout(() => { const t = document.getElementById('p' + n + '-text'); if (!t.textContent) t.textContent = posts[n % posts.length] + ' (' + n + ')'; });
     return '<li><div role="article" data-href="/user' + n + '/status/' + (1000 + n) + '" style="min-height:180px"><article role="none"><a href="/user' + n + '/status/' + (1000 + n) + '">' + (n % 10 === 9 ? '</a><span class="ad">Ad</span>' : '1h</a>') + '<div dir="auto" lang="en"><span id="p' + n + '-text"></span></div></article></div></li>'; }`, byPosition));
 const unknownX = await open('https://x.com/home', Array.from({ length: 5 }, (_, i) => `<p><a href="/a/status/${i}">A post in a page nobody has seen yet</a></p>`).join(''), '');
+
+// Nothing on this page changes after loading, so every post is read exactly once.
+const still = (card) => [0, 1, 2].map((i) => `<div>${card('Hiring lesson after 50 interviews: a paid two-day trial told us more than six rounds of talks', `/u/status/${i + 1}`)}</div>`).join('');
+const stillPages = {
+  'X': await open('https://x.com/home', still((t, a) => `<article data-testid="tweet"><a href="${a}"><time>1h</time></a><div data-testid="tweetText">${t}</div></article>`), ''),
+  'New X': await open('https://x.com/home', still((t, a) => `<div role="article" data-href="${a}"><a href="${a}">1h</a><div lang="en">${t}</div></div>`), ''),
+};
 
 const ytPage = await open('https://www.youtube.com/', '<div id="list"></div><ytd-continuation-item-renderer>loading</ytd-continuation-item-renderer>',
   `const videos = ${JSON.stringify(videos).replaceAll('<', '\\u003c')};` + endless(`(n) => {
@@ -79,6 +86,13 @@ for (const [name, page] of [['X', xPage], ['New X', newX], ['YouTube', ytPage]])
     const again = await look();
     check(`${name} lets you scroll back to the same end`, Math.abs(again.y - end.y) < 50, `${end.y} then ${again.y}`);
   }
+}
+
+for (const [name, page] of Object.entries(stillPages)) {
+  await page.bringToFront();
+  await wait(1500);
+  const why = await page.evaluate(() => [...document.querySelectorAll('[data-focus]')].map((c) => `${c.dataset.focus} ${c.dataset.focusWhy}`));
+  check(`${name} reads a post the first time`, why.length === 3 && why.every((w) => w.startsWith('show')), why.join(', '));
 }
 
 await unknownX.bringToFront();

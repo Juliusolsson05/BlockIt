@@ -1,6 +1,12 @@
 import { DEFAULTS, HOLD_MS } from './settings.js';
 import { parseRule } from './rule.js';
 
+// Chrome reads this popup from the folder each time, but keeps the page filter in
+// memory until the extension is reloaded. Without this check the popup looks new
+// while the pages still run the old filter.
+const onDisk = await fetch('manifest.json', { cache: 'no-store' }).then((r) => r.json()).catch(() => null);
+if (onDisk && onDisk.version !== chrome.runtime.getManifest().version) chrome.runtime.reload();
+
 const $ = (id) => document.getElementById(id);
 let saved;
 

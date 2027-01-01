@@ -44,6 +44,7 @@ html[data-blockit-no-extras] :is(
   [data-testid="news_sidebar"],
   [data-testid="AppTabBar_Explore_Link"],
   a[href="/explore"],
+  [data-blockit-box],
   [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]):not(:has(article)):has(~ * article)
 ) { display: none !important; }
 
