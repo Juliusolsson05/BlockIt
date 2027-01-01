@@ -3,38 +3,50 @@
 <meta charset="utf-8">
 <title>BlockIt</title>
 <style>
-  :root { color-scheme: light dark; --ink: light-dark(#17201b, #eef3f0); --soft: light-dark(#5b6760, #9fada5); --paper: light-dark(#fbfcfb, #161b18); --line: light-dark(#d3dbd6, #38423c); --go: light-dark(#17633f, #7fd1a5); --stop: light-dark(#a3341f, #ff9d85); }
-  * { box-sizing: border-box; }
-  body { width: 340px; margin: 0; padding: 18px; background: var(--paper); color: var(--ink); font: 14px/1.45 system-ui, sans-serif; }
-  h1 { margin: 0 0 14px; font-size: 16px; }
-  label { display: block; margin-bottom: 6px; font-weight: 600; }
-  textarea, input { width: 100%; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: inherit; font: inherit; padding: 9px 10px; }
-  textarea { height: 54px; resize: vertical; }
-  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 7px 0; }
-  .row label { margin: 0; font-weight: 400; } .row input { flex: none; width: 70px; text-align: right; } .row input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--go); }
-  .meaning { margin: 4px 0 10px; color: var(--soft); font-size: 13px; } .meaning div { overflow-wrap: anywhere; }
-  button { width: 100%; min-height: 40px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
-  #save { background: var(--go); color: var(--paper); } #save:disabled { background: transparent; border-color: var(--line); color: var(--soft); cursor: default; }
-  #off { position: relative; overflow: hidden; margin-top: 10px; background: transparent; border-color: var(--stop); color: var(--stop); user-select: none; touch-action: none; }
-  #off i { position: absolute; inset: 0; background: var(--stop); opacity: .22; transform: scaleX(0); transform-origin: left; } #off span { position: relative; }
-  #on { background: var(--go); color: var(--paper); }
-  :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; } [hidden] { display: none !important; }
+  :root { color-scheme: light dark; --ink: light-dark(#111113, #f4f4f6); --soft: light-dark(#5f5f67, #a5a5ae); --paper: light-dark(#fff, #19191c); --well: light-dark(#f1f1f4, #0f0f11); --raised: light-dark(#fff, #34343a); --edge: light-dark(#00000014, #ffffff1a); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 360px; padding: 16px; background: var(--paper); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; letter-spacing: -.01em; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } header img { width: 34px; } h1 { font-size: 20px; letter-spacing: -.04em; } #state { margin-left: auto; color: var(--soft); }
+  button { border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+  .sites { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: var(--well); box-shadow: inset 0 1px 3px #0000001f; }
+  .sites button { min-height: 34px; border-radius: 99px; color: var(--soft); font-weight: 600; } .sites [aria-selected=true] { background: var(--raised); color: var(--ink); box-shadow: 0 1px 3px #0000002e, inset 0 1px 0 #ffffff40; }
+  label { display: block; } .rule label { margin: 14px 0 7px; font-weight: 600; font-size: 15px; }
+  textarea { display: block; width: 100%; height: 70px; padding: 11px 13px; resize: none; border: 0; border-radius: 15px; background: var(--well); box-shadow: inset 0 2px 4px #0000001f, inset 0 0 0 1px var(--edge); color: inherit; font: inherit; font-size: 15px; letter-spacing: inherit; }
+  .meaning { min-height: 38px; margin: 8px 0 6px; color: var(--soft); font-size: 13px; } .meaning div { overflow-wrap: anywhere; }
+  .row { display: flex; align-items: center; justify-content: space-between; min-height: 42px; border-top: 1px solid var(--edge); }
+  .row label { flex: 1; } .row input[type=number] { width: 62px; height: 31px; border: 0; border-radius: 10px; background: var(--well); box-shadow: inset 0 1px 3px #0000001f, inset 0 0 0 1px var(--edge); color: inherit; font: inherit; font-weight: 600; text-align: center; appearance: textfield; } .row input::-webkit-inner-spin-button { display: none; } .row input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--ink); } .row input:invalid { box-shadow: inset 0 0 0 2px #ff3b30; }
+  #save { width: 100%; min-height: 42px; margin-top: 6px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 600; } #save:disabled { background: var(--well); color: var(--soft); cursor: default; }
+  /* Glass: a pale metal rim around a thick dark pane. */
+  .glass { position: relative; display: block; width: 100%; height: 62px; margin-top: 12px; padding: 4px; border-radius: 99px; background: linear-gradient(#bdbdc4, #fcfcfd); box-shadow: 0 -1px 2px #48485333, 0 10px 18px -9px #0009, 0 2px 5px #0002; color: #fff; font-size: 16px; font-weight: 650; text-shadow: 0 1px 2px #000a; user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .2s; }
+  .glass:active { transform: scale(.98); } .glass span { position: relative; display: grid; place-items: center; height: 100%; border-radius: inherit; overflow: hidden; background: #131316; font-variant-numeric: tabular-nums; }
+  .glass i { position: absolute; inset: 0; background: linear-gradient(#ff6a5f, #e0291e); transform: scaleX(0); transform-origin: left; } .glass b { position: relative; z-index: 1; font-weight: inherit; }
+  .glass span::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(90% 90% at 50% -28%, #ffffff73, #ffffff12 66%, transparent 68%), linear-gradient(transparent 60%, #ffffff1f); box-shadow: inset 0 0 0 1px #0006, inset 0 7px 12px #0006, inset 0 -5px 9px #0004, inset 0 1.5px 1px #ffffff80; }
+  :focus-visible { outline: 2px solid #2f7bff; outline-offset: 2px; } [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .glass { transition: none; } }
 </style>
-<h1 id="state">BlockIt</h1>
+<header><img src="icons/128.png" alt=""><h1>BlockIt</h1><span id="state" role="status"></span></header>
 <form id="form">
-  <label for="rule">What do you want to see on YouTube?</label>
-  <textarea id="rule" spellcheck="false"></textarea>
-  <div class="meaning" id="rule-meaning" aria-live="polite"></div>
-  <label for="postRule">What do you want to see on X?</label>
-  <textarea id="postRule" spellcheck="false"></textarea>
-  <div class="meaning" id="postRule-meaning" aria-live="polite"></div>
+  <div class="sites" role="tablist" aria-label="Site">
+    <button type="button" role="tab" id="tab-rule" aria-controls="panel-rule">YouTube</button>
+    <button type="button" role="tab" id="tab-postRule" aria-controls="panel-postRule">X</button>
+  </div>
+  <div class="rule" role="tabpanel" id="panel-rule" aria-labelledby="tab-rule">
+    <label for="rule">What do you want to see on YouTube?</label>
+    <textarea id="rule" spellcheck="false"></textarea>
+    <div class="meaning" id="rule-meaning" aria-live="polite"></div>
+  </div>
+  <div class="rule" role="tabpanel" id="panel-postRule" aria-labelledby="tab-postRule">
+    <label for="postRule">What do you want to see on X?</label>
+    <textarea id="postRule" spellcheck="false"></textarea>
+    <div class="meaning" id="postRule-meaning" aria-live="polite"></div>
+  </div>
   <div class="row"><label for="minMinutes">Shortest video, in minutes</label><input id="minMinutes" type="number" min="0" max="600" required></div>
   <div class="row"><label for="leaveSeconds">Wait to leave a video, in seconds</label><input id="leaveSeconds" type="number" min="0" max="120" required></div>
-  <div class="row"><label for="feedLimit">Items before the feed ends</label><input id="feedLimit" type="number" min="1" max="500" required></div>
+  <div class="row"><label for="feedLimit">Videos or posts before the feed ends</label><input id="feedLimit" type="number" min="1" max="500" required></div>
   <div class="row"><label for="hideExtras">Hide suggestions, trends and comments</label><input id="hideExtras" type="checkbox"></div>
   <button id="save" disabled>Save</button>
 </form>
-<button id="off" hidden><i></i><span>Hold 20 seconds to turn off</span></button>
-<button id="on" hidden>Turn on</button>
+<button class="glass" id="off" hidden><span><i></i><b>Hold 20 seconds to turn off</b></span></button>
+<button class="glass" id="on" hidden><span><b>Block it</b></span></button>
 <script type="module" src="popup.js"></script>
 </html>

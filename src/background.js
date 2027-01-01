@@ -19,7 +19,7 @@ chrome.runtime.onInstalled.addListener(async () => {
 
 chrome.runtime.onMessage.addListener((message, sender) => {
   if (message.to !== 'icon' || !sender.tab) return;
-  chrome.action.setBadgeBackgroundColor({ color: message.enabled ? '#17633f' : '#a3341f' });
+  chrome.action.setBadgeBackgroundColor({ color: message.enabled ? '#111113' : '#e0291e' });
   chrome.action.setBadgeText({ tabId: sender.tab.id, text: message.enabled ? String(message.count) : 'off' });
 });
 

@@ -1,6 +1,6 @@
 {
   "name": "blockit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "bench": "node scripts/bench.mjs",
     "live": "node scripts/live.mjs",
     "hold": "node scripts/hold.mjs",
+    "leave": "node scripts/leave.mjs",
     "feeds": "node scripts/feeds.mjs"
   },
   "devDependencies": {

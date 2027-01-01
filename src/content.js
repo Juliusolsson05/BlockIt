@@ -1,4 +1,5 @@
 import { DEFAULTS } from './settings.js';
+import { makeBar } from './bar.js';
 import { youtube } from './sites/youtube.js';
 import { x } from './sites/x.js';
 
@@ -72,7 +73,7 @@ function stopFeed() {
   if (full && last?.dataset.focusKey === final) floor = last.getBoundingClientRect().bottom + scrollY;
   else if (!full && !nothing) floor = Infinity;
   else if (nothing && floor === Infinity) floor = scrollY + innerHeight;
-  if ((full || nothing) !== wasPaused) notice(full ? `That was your ${settings.feedLimit}. The feed ends here.` : nothing ? 'Nothing more here fits your rule.' : '');
+  if ((full || nothing) !== wasPaused) notice(full ? `That was your ${settings.feedLimit}` : nothing ? 'Nothing more fits your rule' : '', full ? 'The feed ends here. Search if you need something.' : `The last ${MAX_HIDDEN_IN_A_ROW} were all hidden.`);
 }
 
 // X loads more based on how far down you are and has no element to switch off,
@@ -103,8 +104,8 @@ async function ask() {
       const batch = [...waiting].slice(0, 12);
       const rule = site.rule(settings);
       const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', kind: site.kind, rule, items: batch.map(([, item]) => item) });
-      if (answer?.error) { notice(`BlockIt could not start: ${answer.error}. Nothing is shown until it works.`); break; }
-      if (!answer?.verdicts) { notice('Starting BlockIt…'); await new Promise((r) => setTimeout(r, 400)); continue; }
+      if (answer?.error) { notice('BlockIt could not start', `Nothing is shown until it works. ${answer.error}`, 'Try again', () => location.reload()); break; }
+      if (!answer?.verdicts) { notice('Starting BlockIt', 'This takes a few seconds.'); await new Promise((r) => setTimeout(r, 400)); continue; }
       if (!root.hasAttribute('data-blockit-paused')) notice('');
       batch.forEach(([card, item], i) => {
         if (waiting.get(card) !== item) return; // changed while we were asking
@@ -115,15 +116,17 @@ async function ask() {
     }
   } catch {
     // Happens in tabs left open while the extension is updated.
-    notice('BlockIt was updated. Reload this page.');
+    notice('BlockIt was updated', 'This page still runs the old version.', 'Reload', () => location.reload());
   } finally { asking = false; schedule(); }
 }
 
-function notice(text) {
-  let bar = document.getElementById('blockit-notice');
-  if (!text) return bar?.remove();
-  if (!bar) { bar = document.createElement('div'); bar.id = 'blockit-notice'; bar.setAttribute('role', 'status'); document.body?.append(bar); }
-  bar.textContent = text;
+let said = '';
+function notice(title, detail, button, onClick) {
+  const text = `${title}${detail}`;
+  if (text === said || !document.body) return;
+  said = text;
+  document.getElementById('blockit-notice')?.remove();
+  if (title) makeBar('blockit-notice', { title, detail, button, onClick });
 }
 
 let timer, due = Infinity;

@@ -32,6 +32,7 @@ npm run bench   # accuracy on 300 labelled videos, in real Chrome
 npm run live    # what it shows and hides on YouTube right now
 npm run feeds   # the feed limit, on stand-in pages
 npm run hold    # the 20-second hold
+npm run leave   # waits out the 10 seconds on a stand-in video page
 ```
 
 ## Model

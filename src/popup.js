@@ -4,6 +4,24 @@ import { parseRule } from './rule.js';
 const $ = (id) => document.getElementById(id);
 let saved;
 
+const SITES = ['rule', 'postRule'];
+function openTab(name) {
+  for (const site of SITES) {
+    const open = site === name;
+    $(`tab-${site}`).setAttribute('aria-selected', open);
+    $(`tab-${site}`).tabIndex = open ? 0 : -1;
+    $(`panel-${site}`).hidden = !open;
+  }
+}
+for (const site of SITES) {
+  $(`tab-${site}`).addEventListener('click', () => openTab(site));
+  $(`tab-${site}`).addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const other = SITES.find((name) => name !== site);
+    openTab(other); $(`tab-${other}`).focus();
+  });
+}
+
 const FIELDS = ['rule', 'postRule', 'minMinutes', 'leaveSeconds', 'feedLimit', 'hideExtras'];
 
 function read(name) {
@@ -24,14 +42,17 @@ function explain(name) {
 }
 
 function draw() {
-  const understood = ['rule', 'postRule'].map(explain).every(Boolean);
+  const understood = SITES.map(explain).every(Boolean);
   const changed = FIELDS.some((name) => read(name) !== saved[name]);
   $('save').disabled = !understood || !changed || !$('form').checkValidity();
+  // The rule at fault can be on the tab you are not looking at.
+  const unclear = SITES.find((name) => !explain(name));
+  $('save').textContent = unclear ? `Your ${$(`tab-${unclear}`).textContent} rule names no topic` : changed ? 'Save' : 'Saved';
 }
 
 async function refresh() {
   saved = await chrome.storage.local.get(DEFAULTS);
-  $('state').textContent = saved.enabled ? 'Filter is on' : 'Filter is off';
+  $('state').textContent = saved.enabled ? 'Blocking' : 'Off';
   $('off').hidden = !saved.enabled;
   $('on').hidden = saved.enabled;
 }
@@ -43,8 +64,8 @@ function startHold() {
   const started = performance.now();
   const tick = () => {
     const elapsed = performance.now() - started;
-    $('off').firstElementChild.style.transform = `scaleX(${Math.min(1, elapsed / HOLD_MS)})`;
-    $('off').lastElementChild.textContent = `Keep holding: ${Math.max(0, Math.ceil((HOLD_MS - elapsed) / 1000))}`;
+    $('off').querySelector('i').style.transform = `scaleX(${Math.min(1, elapsed / HOLD_MS)})`;
+    $('off').querySelector('b').textContent = `Keep holding: ${Math.max(0, Math.ceil((HOLD_MS - elapsed) / 1000))}`;
     hold.frame = requestAnimationFrame(tick);
   };
   hold = { port };
@@ -55,8 +76,8 @@ function stopHold() {
   hold.port.disconnect();
   cancelAnimationFrame(hold.frame);
   hold = null;
-  $('off').firstElementChild.style.transform = 'scaleX(0)';
-  $('off').lastElementChild.textContent = 'Hold 20 seconds to turn off';
+  $('off').querySelector('i').style.transform = 'scaleX(0)';
+  $('off').querySelector('b').textContent = 'Hold 20 seconds to turn off';
 }
 
 $('off').addEventListener('pointerdown', (e) => { if (e.button === 0) { $('off').setPointerCapture(e.pointerId); startHold(); } });
@@ -71,6 +92,9 @@ $('form').addEventListener('submit', (e) => {
 });
 chrome.storage.onChanged.addListener(() => { stopHold(); refresh().then(draw); });
 
+// Chrome only tells the address of pages BlockIt works on.
+const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+openTab(tab?.url?.startsWith('https://x.com/') ? 'postRule' : 'rule');
 await refresh();
 for (const name of FIELDS) {
   if ($(name).type === 'checkbox') $(name).checked = saved[name];

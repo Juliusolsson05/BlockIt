@@ -1,6 +1,6 @@
 // Really holds the button: 15 seconds must do nothing, 20 must turn the filter off.
 import { openWithExtension } from './chrome.mjs';
-const { browser, id } = await openWithExtension({ headless: true, defaultViewport: { width: 340, height: 600 } });
+const { browser, id } = await openWithExtension({ headless: true, defaultViewport: { width: 360, height: 600 } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const page = await browser.newPage();
 await page.goto(`chrome-extension://${id}/popup.html`);
