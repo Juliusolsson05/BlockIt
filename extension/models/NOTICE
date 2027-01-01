@@ -1,7 +1,5 @@
-Apple Machine Learning Research Model is licensed under the Apple Machine Learning
-Research Model License Agreement. See LICENSE in this folder.
-
-These files are Model Derivatives of MobileCLIP-S0 (https://huggingface.co/apple/MobileCLIP-S0),
-taken from its ONNX conversion at https://huggingface.co/Xenova/mobileclip_s0.
-Changes: text.onnx was converted to 4-bit and 16-bit weights; thumbnail.onnx has 16-bit weights.
-scripts/build_models.py makes both. For non-commercial research use only. Not endorsed by Apple.
+These files come from TinyCLIP-ViT-40M-32-Text-19M by Microsoft, MIT licence. See LICENSE in this folder.
+Original: https://github.com/microsoft/Cream/tree/main/TinyCLIP
+Taken from its ONNX conversion at https://huggingface.co/onnx-community/TinyCLIP-ViT-40M-32-Text-19M-LAION400M-ONNX
+Changes: split into a text half and a thumbnail half, and stored in 4-bit and 16-bit weights.
+scripts/build_models.py makes both. Not endorsed by Microsoft.

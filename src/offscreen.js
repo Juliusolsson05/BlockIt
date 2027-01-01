@@ -8,9 +8,12 @@ import quality from './quality.json';
 ort.env.wasm.wasmPaths = chrome.runtime.getURL('ort/');
 ort.env.wasm.numThreads = 1;
 
-const IMAGE = 256, TOKENS = 77;
+const IMAGE = 224, TOKENS = 77;
+// The average colour and spread of the pictures the model was trained on.
+const MEAN = [0.48145466, 0.4578275, 0.40821073], SPREAD = [0.26862954, 0.26130258, 0.27577711];
 // Picked with `npm run bench` on real titles; see test/videos.json.
-const CUTOFF = { show: 1.5, hide: 0, quality: 0 };
+// A post has no thumbnail to back up its words, so it must fit more clearly.
+const CUTOFF = { show: { video: 1, post: 4 }, hide: 0, quality: 0.06 };
 const THUMBNAIL_WEIGHT = 1;
 
 let models, failure;
@@ -42,7 +45,9 @@ async function embedTexts(texts) {
     if (t.length > TOKENS) t = [...t.slice(0, TOKENS - 1), t.at(-1)];
     t.forEach((id, j) => { ids[i * TOKENS + j] = BigInt(id); });
   });
-  return rows((await models.text.run({ input_ids: new ort.Tensor('int64', ids, [texts.length, TOKENS]) })).text_embeds);
+  // Padding needs no mask: this model reads left to right and answers at the end token.
+  const shape = [texts.length, TOKENS], all = new BigInt64Array(ids.length).fill(1n);
+  return rows((await models.text.run({ input_ids: new ort.Tensor('int64', ids, shape), attention_mask: new ort.Tensor('int64', all, shape) })).text_embeds);
 }
 
 const canvas = new OffscreenCanvas(IMAGE, IMAGE);
@@ -56,7 +61,7 @@ async function thumbnailPixels(id) {
     context.drawImage(await createImageBitmap(await response.blob()), 0, 0, IMAGE, IMAGE);
     const { data } = context.getImageData(0, 0, IMAGE, IMAGE);
     const size = IMAGE * IMAGE, out = new Float32Array(size * 3);
-    for (let i = 0; i < size; i++) for (let c = 0; c < 3; c++) out[c * size + i] = data[i * 4 + c] / 255;
+    for (let i = 0; i < size; i++) for (let c = 0; c < 3; c++) out[c * size + i] = (data[i * 4 + c] / 255 - MEAN[c]) / SPREAD[c];
     return out;
   } catch { return null; }
 }
@@ -86,7 +91,7 @@ function compileRule(kind, text) {
     const all = [...target, ...against];
     const split = (e) => ({ target: e.slice(0, target.length), against: e.slice(target.length) });
     return {
-      wanted, empty: !target.length, quality: Boolean(topics.quality),
+      kind, wanted, empty: !target.length, quality: Boolean(topics.quality),
       text: split(await embedTexts(all.map((t) => `a ${kind} about ${t}`))),
       thumbnail: kind === 'video' && split(await embedTexts(all.map((t) => `a YouTube thumbnail about ${t}`))),
     };
@@ -114,7 +119,7 @@ function verdict(rule, text, thumbnail) {
   }
   if (rule.empty) return { score: 0, ok: true };
   const score = closeness(text, rule.text) + (thumbnail ? THUMBNAIL_WEIGHT * closeness(thumbnail, rule.thumbnail) : 0);
-  return { score, ok: rule.wanted ? score > CUTOFF.show : score <= CUTOFF.hide };
+  return { score, ok: rule.wanted ? score > CUTOFF.show[rule.kind] : score <= CUTOFF.hide };
 }
 
 const known = new Map();

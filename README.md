@@ -6,7 +6,8 @@ you want in plain words, and a small AI model on your own computer hides the res
 - YouTube: hides videos that do not fit your rule, judged by title and thumbnail, plus Shorts and
   videos under 10 minutes
 - X: hides posts that teach you nothing, posts without text, and ads
-- Hides suggestions, comments, trends and "Who to follow"
+- Hides comments, trends, "Who to follow" and the list next to a video. You can turn that list
+  back on, and then it only shows videos that fit your rule
 - The main feed ends after 24 items
 - Leaving a video takes 10 seconds
 - Turning BlockIt off takes a 20-second hold
@@ -37,5 +38,5 @@ npm run leave   # waits out the 10 seconds on a stand-in video page
 
 ## Model
 
-Uses MobileCLIP-S0 by Apple, for non-commercial research use only.
+TinyCLIP by Microsoft, under the MIT licence, made smaller for the browser (52 MB).
 See [extension/models/NOTICE](extension/models/NOTICE) and [LICENSE](extension/models/LICENSE).
