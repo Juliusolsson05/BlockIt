@@ -22,7 +22,7 @@ for (const site of SITES) {
   });
 }
 
-const FIELDS = ['rule', 'postRule', 'minMinutes', 'leaveSeconds', 'feedLimit', 'hideExtras'];
+const FIELDS = ['rule', 'postRule', 'minMinutes', 'leaveSeconds', 'feedLimit', 'showRelated', 'hideExtras'];
 
 function read(name) {
   const field = $(name);

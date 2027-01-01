@@ -33,6 +33,8 @@ export const youtube = {
   rule: (settings) => settings.rule,
   filters: () => true,
   isMainFeed: () => location.pathname === '/',
+  // The list next to a video is a feed too, and would also go on forever.
+  isLimited: () => location.pathname === '/' || location.pathname === '/watch',
 
   // Returns { skip } to leave a card alone, { hide } for a reason that needs no
   // model, { wait } when the card is still loading, or the video to judge.

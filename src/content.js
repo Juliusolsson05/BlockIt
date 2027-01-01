@@ -56,14 +56,14 @@ function scan() {
 // a long time: hidden items never fill the screen, so the site would load forever.
 function stopFeed() {
   let last = null;
-  if (site.isMainFeed() && settings.feedLimit > 0) {
+  if (site.isLimited() && settings.feedLimit > 0) {
     for (const card of document.querySelectorAll('[data-focus="show"]')) {
       const id = card.dataset.focusKey;
       if (shownInFeed.has(id)) { last = card; continue; }
       if (shownInFeed.size < settings.feedLimit) { shownInFeed.add(id); last = card; } else decide(card, 'hide', 'feed limit');
     }
   }
-  const full = shownInFeed.size >= settings.feedLimit && settings.feedLimit > 0 && site.isMainFeed();
+  const full = shownInFeed.size >= settings.feedLimit && settings.feedLimit > 0 && site.isLimited();
   const nothing = hiddenInARow >= MAX_HIDDEN_IN_A_ROW;
   const wasPaused = root.hasAttribute('data-blockit-paused');
   root.toggleAttribute('data-blockit-paused', full || nothing);
@@ -73,7 +73,8 @@ function stopFeed() {
   if (full && last?.dataset.focusKey === final) floor = last.getBoundingClientRect().bottom + scrollY;
   else if (!full && !nothing) floor = Infinity;
   else if (nothing && floor === Infinity) floor = scrollY + innerHeight;
-  if ((full || nothing) !== wasPaused) notice(full ? `That was your ${settings.feedLimit}` : nothing ? 'Nothing more fits your rule' : '', full ? 'The feed ends here. Search if you need something.' : `The last ${MAX_HIDDEN_IN_A_ROW} were all hidden.`);
+  // Beside a video the list just stops: a message there would sit on the player.
+  if ((full || nothing) !== wasPaused && location.pathname !== '/watch') notice(full ? `That was your ${settings.feedLimit}` : nothing ? 'Nothing more fits your rule' : '', full ? 'The feed ends here. Search if you need something.' : `The last ${MAX_HIDDEN_IN_A_ROW} were all hidden.`);
 }
 
 // X loads more based on how far down you are and has no element to switch off,
@@ -142,6 +143,7 @@ function apply(next) {
   settings = next;
   root.dataset.blockit = next.enabled ? 'on' : 'off';
   root.toggleAttribute('data-blockit-no-extras', next.enabled && next.hideExtras);
+  root.toggleAttribute('data-blockit-no-related', next.enabled && !next.showRelated);
   hiddenInARow = 0;
   shownInFeed.clear();
   floor = Infinity;

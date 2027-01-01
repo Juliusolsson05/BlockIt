@@ -3,7 +3,7 @@ html[data-blockit="on"] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-comp
 html[data-blockit="on"] [data-focus="hide"] { display: none !important; }
 
 /* The feed has ended. */
-html[data-blockit="on"][data-blockit-paused] ytd-continuation-item-renderer { display: none !important; }
+html[data-blockit="on"][data-blockit-paused] ytd-continuation-item-renderer:not(ytd-comments *) { display: none !important; }
 /* X would load more to fill the gap, so these keep their space. */
 html[data-blockit="on"] article[data-testid="tweet"][data-focus-why="feed limit"] { display: flex !important; visibility: hidden !important; }
 
@@ -25,9 +25,11 @@ html[data-blockit="on"] :is(
 /* Suggestions drawn on top of a finished video never pass through the filter. */
 html[data-blockit="on"] :is(.ytp-endscreen-content, .ytp-ce-element, .ytp-fullscreen-grid) { display: none !important; }
 
+/* Recommendations next to a video, unless the setting allows the ones that fit. */
+html[data-blockit-no-related] ytd-watch-flexy #related { display: none !important; }
+
 /* Around the content on YouTube. A playlist you opened and live chat stay. */
 html[data-blockit-no-extras] :is(
-  ytd-watch-flexy #related,
   ytd-comments,
   ytd-rich-section-renderer,
   ytd-post-renderer,

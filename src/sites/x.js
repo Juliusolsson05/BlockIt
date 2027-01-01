@@ -9,6 +9,7 @@ export const x = {
   rule: (settings) => settings.postRule,
   filters: () => !UNFILTERED.test(location.pathname),
   isMainFeed: () => location.pathname === '/home',
+  isLimited: () => location.pathname === '/home',
 
   read(card, settings) {
     // The time stamp links to the post itself; other links can go to a quoted post.

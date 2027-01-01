@@ -5,9 +5,9 @@ import { readFileSync } from 'node:fs';
 import { openWithExtension } from './chrome.mjs';
 
 const { knowledge, slop } = JSON.parse(readFileSync('test/posts.json'));
-const videos = JSON.parse(readFileSync('test/videos.json'))[0].show;
+const { show: videos, hide: unwanted } = JSON.parse(readFileSync('test/videos.json'))[0];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const { browser } = await openWithExtension({ headless: true, defaultViewport: { width: 1300, height: 900 } });
+const { browser, worker } = await openWithExtension({ headless: true, defaultViewport: { width: 1300, height: 900 } });
 // Installing reloads open tabs, which would interrupt a page that is just opening.
 await wait(1500);
 
@@ -73,4 +73,22 @@ for (const [name, page] of [['X', xPage], ['YouTube', ytPage]]) {
     check('X lets you scroll back to the same end', Math.abs(again.y - end.y) < 50, `${end.y} then ${again.y}`);
   }
 }
+
+// Recommendations next to a video: gone by default, and filtered once allowed.
+const mixed = [...videos.slice(0, 12), ...unwanted.slice(0, 12)];
+const watch = await open('https://www.youtube.com/watch?v=abc', `<ytd-watch-flexy><div id="related">${mixed.map((v, i) => `
+  <yt-lockup-view-model style="display:block;height:90px" data-wanted="${i < 12}"><a href="/watch?v=${v.id}"><span>${i === 0 ? '4:10' : '25:10'}</span></a><h3>${v.title.replaceAll('<', '')}</h3></yt-lockup-view-model>`).join('')}</div></ytd-watch-flexy>`, '');
+await watch.bringToFront();
+const related = () => watch.evaluate(() => {
+  const seen = (e) => e.offsetHeight > 0 && getComputedStyle(e).visibility === 'visible';
+  const count = (wanted) => [...document.querySelectorAll(`[data-wanted=${wanted}]`)].filter(seen).length;
+  return { wanted: count(true), unwanted: count(false), short: seen(document.querySelector('[data-wanted]')) };
+});
+await wait(1500);
+const before = await related();
+check('Recommendations are hidden by default', before.wanted + before.unwanted === 0, `${before.wanted + before.unwanted} shown`);
+await worker.evaluate(() => chrome.storage.local.set({ showRelated: true }));
+await wait(2500);
+const after = await related();
+check('Recommendations are filtered when allowed', after.wanted >= 8 && after.unwanted <= 2 && !after.short, `${after.wanted}/11 wanted shown, ${after.unwanted}/12 unwanted shown, short one shown: ${after.short}`);
 await browser.close();
