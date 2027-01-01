@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#b9b9c0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="pane" x2="0" y2="1"><stop stop-color="#4a4a52"/><stop offset=".48" stop-color="#1c1c20"/><stop offset=".5" stop-color="#0c0c0f"/><stop offset="1" stop-color="#26262b"/></linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="31" fill="url(#rim)"/>
+  <rect x="7" y="7" width="114" height="114" rx="26" fill="url(#pane)"/>
+  <!-- Two play buttons stacked into a B. -->
+  <path transform="translate(15.5 15) scale(.98)" d="M31 20h8L67 33 39 47h-8zM31 53h8l34 14-34 14h-8z" fill="#fff" stroke="#fff" stroke-width="15" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,23 @@
+// Leaves a stand-in video page: the wait must last, and "Keep watching" must cancel it.
+import { openWithExtension } from './chrome.mjs';
+const { browser } = await openWithExtension({ headless: true, defaultViewport: { width: 1280, height: 720 } });
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const check = (name, ok) => { console.log(ok ? 'PASS' : 'FAIL', name); if (!ok) process.exitCode = 1; };
+const page = await browser.newPage();
+await page.setRequestInterception(true);
+page.on('request', (r) => r.respond({ contentType: 'text/html', body: '<!doctype html><body style="margin:0;background:#fff"><a id="out" href="/feed/subscriptions" style="display:block;padding:20px">Leave</a><video class="html5-main-video" style="width:100%;height:600px;background:#8a93a5"></video>' }));
+await page.goto('https://www.youtube.com/watch?v=abc');
+await wait(500);
+const bar = () => page.$('#blockit-leave');
+await page.click('#out'); await wait(3000);
+check('a click starts the countdown', await bar() && page.url().includes('/watch'));
+if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/leave.png` });
+await page.click('#blockit-leave button'); await wait(300);
+check('"Keep watching" cancels it', !(await bar()));
+const start = Date.now();
+await page.click('#out'); await wait(9000);
+check('still on the video after 9 seconds', page.url().includes('/watch'));
+while (page.url().includes('/watch') && Date.now() - start < 14000) await wait(50);
+const took = (Date.now() - start) / 1000;
+check(`gone after ${took.toFixed(1)} seconds`, took >= 10 && took < 11.5);
+await browser.close();

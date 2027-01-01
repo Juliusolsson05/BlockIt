@@ -3,3 +3,6 @@ node_modules/
 # Made by npm run build
 /extension/*.js
 /extension/ort/
+# Downloaded by npm run model
+/extension/models/*.onnx*
+/extension/models/tokenizer*.json

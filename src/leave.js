@@ -1,3 +1,5 @@
+import { makeBar } from './bar.js';
+
 // Makes leaving a video a decision: any way out of the page starts a countdown,
 // and the video keeps playing meanwhile. Closing the tab cannot be delayed,
 // because Chrome gives no page that power.
@@ -28,20 +30,14 @@ function cancel() {
 function countDown(seconds, go) {
   if (bar) return; // clicking again must not restart or shorten the wait
   const from = location.href, until = Date.now() + seconds * 1000;
-  bar = document.createElement('div');
-  bar.id = 'blockit-leave';
-  bar.setAttribute('role', 'alertdialog');
-  const text = document.createElement('span');
-  const stay = Object.assign(document.createElement('button'), { textContent: 'Keep watching' });
-  stay.addEventListener('click', cancel);
-  bar.append(text, stay);
-  // In full screen only the player itself is visible.
-  (document.fullscreenElement || document.body).append(bar);
-  stay.focus({ preventScroll: true });
+  bar = makeBar('blockit-leave', { title: 'Leaving this video', detail: 'Did you get what you came for?', count: true, button: 'Keep watching', onClick: cancel, role: 'alertdialog' });
+  const number = bar.querySelector('b');
+  bar.querySelector('button').focus({ preventScroll: true });
   const tick = () => {
     if (location.href !== from) return cancel();
-    const left = Math.ceil((until - Date.now()) / 1000);
-    text.textContent = `Leaving this video in ${left}`;
+    const left = (until - Date.now()) / 1000;
+    number.textContent = Math.max(0, Math.ceil(left));
+    number.style.setProperty('--left', Math.max(0, left / seconds));
     if (left > 0) return;
     cancel();
     letThrough = true;
@@ -49,7 +45,7 @@ function countDown(seconds, go) {
     setTimeout(() => { letThrough = false; }, 1500);
   };
   tick();
-  timer = setInterval(tick, 200);
+  timer = setInterval(tick, 100);
 }
 
 export function guardLeaving(getSettings) {

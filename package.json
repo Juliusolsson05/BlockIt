@@ -1,14 +1,17 @@
 {
   "name": "blockit",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "model": "node scripts/get_model.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js",
     "bench": "node scripts/bench.mjs",
     "live": "node scripts/live.mjs",
-    "hold": "node scripts/hold.mjs"
+    "hold": "node scripts/hold.mjs",
+    "leave": "node scripts/leave.mjs",
+    "feeds": "node scripts/feeds.mjs"
   },
   "devDependencies": {
     "@huggingface/tokenizers": "^0.3.0",

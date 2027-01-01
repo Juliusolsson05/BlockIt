@@ -1,7 +1,4 @@
-Apple Machine Learning Research Model is licensed under the Apple Machine Learning
-Research Model License Agreement. See LICENSE in this folder.
-
-These files are Model Derivatives of MobileCLIP-S0 (https://huggingface.co/apple/MobileCLIP-S0),
-taken from its ONNX conversion at https://huggingface.co/Xenova/mobileclip_s0.
-Changes: text.onnx was converted to 4-bit and 16-bit weights; thumbnail.onnx has 16-bit weights.
-scripts/build_models.py makes both. For non-commercial research use only. Not endorsed by Apple.
+Qwen3.5-4B by the Qwen team at Alibaba Cloud, Apache licence 2.0. See LICENSE in this folder.
+Original: https://huggingface.co/Qwen/Qwen3.5-4B
+Used unchanged in its 4-bit ONNX form from https://huggingface.co/onnx-community/Qwen3.5-4B-ONNX-OPT
+The large files are not in the repository; npm run model downloads them. Not endorsed by Alibaba Cloud.

@@ -1,0 +1,2514 @@
+{
+"tuned": [
+{
+"rule": "Keep most posts, but remove engagment bait, dopamine slop and negativity.",
+"posts": [
+[
+"We moved our database to a cheaper region and nobody noticed. Best kind of migration.",
+true
+],
+[
+"The election commission will publish the final count tomorrow.",
+true
+],
+[
+"Took the night train to Vienna. Slept better than in most hotels.",
+true
+],
+[
+"I'm building a small invoicing app for carpenters and looking for three testers.",
+true
+],
+[
+"OpenAI released a smaller model today that runs on a laptop.",
+true
+],
+[
+"My grandmother turned 90 today and beat all of us at cards.",
+true
+],
+[
+"Is there a good way to share large design files with clients?",
+true
+],
+[
+"I think most meetings could be half as long. We tried it and kept it.",
+true
+],
+[
+"The harbor is frozen for the first time in ten years.",
+true
+],
+[
+"New feature: you can now export your reports as a spreadsheet.",
+true
+],
+[
+"Spotify raised its prices again in Sweden.",
+true
+],
+[
+"Gym, sauna, then a slow breakfast. Good Sunday.",
+true
+],
+[
+"Our startup was accepted into the spring program in London.",
+true
+],
+[
+"Saw a demo of the new surgical robot today. Impressive precision.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"Writing tests first slowed me down for a month and then sped me up.",
+true
+],
+[
+"Two researchers from Lund got the prize for work on enzymes.",
+true
+],
+[
+"I switched from coffee to tea. Day four. I miss coffee.",
+true
+],
+[
+"Police reopened the road after the accident this morning.",
+true
+],
+[
+"Hiring our first salesperson. What should I look for?",
+true
+],
+[
+"This old camera still takes better portraits than my phone.",
+true
+],
+[
+"We doubled the size of the team this year and it was harder than raising money.",
+true
+],
+[
+"Anthropic and Google both announced new agents this week.",
+true
+],
+[
+"Just got back from a week without internet. Recommended.",
+true
+],
+[
+"The library in my town now lends out tools.",
+true
+],
+[
+"I do not agree with the new tax proposal, but the part about housing makes sense.",
+true
+],
+[
+"Launching on Product Hunt tomorrow morning, a year of work.",
+true
+],
+[
+"Tried the new ramen place downtown. The broth is excellent.",
+true
+],
+[
+"Tesla showed a robot folding laundry at an event in Texas.",
+true
+],
+[
+"Grateful for the people I got to work with this year.",
+true
+],
+[
+"Comment \"SCALE\" and I'll send you the exact funnel that made me $80k last month.",
+false
+],
+[
+"RIP Excel. This AI does 10 hours of work in 10 seconds. Bookmark this 🤯",
+false
+],
+[
+"99% of founders will ignore this. Don't be one of them 👇",
+false
+],
+[
+"Like and follow for part 2. You don't want to miss it.",
+false
+],
+[
+"Pick one and lose the rest forever. Reply below 👇",
+false
+],
+[
+"How I went from broke to $1M in 11 months (steal this) 🧵",
+false
+],
+[
+"Drop your landing page and I'll roast it. Following everyone back!",
+false
+],
+[
+"Be honest. Would you date someone who makes less than you?",
+false
+],
+[
+"This one habit separates winners from losers. Most won't do it.",
+false
+],
+[
+"I shouldn't be sharing this... delete in 24 hours ⏳",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"my dog when i say the word walk 😭😭😭",
+false
+],
+[
+"she did NOT just say that on stage LMAOOO",
+false
+],
+[
+"This goose chasing a policeman is the best thing you'll see today 😂",
+false
+],
+[
+"pov: you're the last one picked at recess",
+false
+],
+[
+"Rapper's ex drops cryptic post and the comments are on fire 👀",
+false
+],
+[
+"i cant breathe the penguin just fell 😭",
+false
+],
+[
+"the new trailer edit with that song?? chills 🔥🔥",
+false
+],
+[
+"Would Thor beat Superman? Settle this once and for all",
+false
+],
+[
+"he's so real for this 😭",
+false
+],
+[
+"Anyone who believes this garbage is a complete idiot.",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"I despise these people and everything they stand for.",
+false
+],
+[
+"Another disgusting lie from the worst president in history.",
+false
+],
+[
+"What a pathetic excuse for a journalist. Quit your job.",
+false
+],
+[
+"The future is hopeless and our leaders want it that way.",
+false
+],
+[
+"He is a parasite who never did an honest day of work.",
+false
+],
+[
+"Everyone at that company is a clown and the product is garbage.",
+false
+],
+[
+"These monsters are laughing at you while your kids suffer.",
+false
+],
+[
+"You people are so stupid it hurts.",
+false
+]
+]
+},
+{
+"rule": "Only interesting posts that share knowledge. No slop, no negativity",
+"posts": [
+[
+"We cut our Postgres bill by 60% by moving cold rows to a partitioned table on cheap storage. The trick was making the planner skip partitions, which needs constraint exclusion on the date column.",
+true
+],
+[
+"New paper: training on model-written data only collapses if you throw away the original data. Mix in even 10% real data and quality holds up across generations.",
+true
+],
+[
+"A short explanation of how transformers handle long context: attention cost grows with the square of the length, so most tricks are about deciding which tokens you can ignore.",
+true
+],
+[
+"Interest rates affect startups mostly through the discount rate. When money is free, profits in ten years are worth a lot. At 5% they are worth about half as much.",
+true
+],
+[
+"The Black Death raised wages in Europe for a century. With a third of workers gone, landlords had to compete for labour, and serfdom never recovered in the west.",
+true
+],
+[
+"Debugging tip: when a bug only shows up in production, compare the environment before the code. For us it was a different locale changing how numbers were parsed.",
+true
+],
+[
+"Why Costco makes money: the goods are sold near cost and the membership fee is almost the whole profit. The store exists to make the membership worth it.",
+true
+],
+[
+"Mitochondria have their own DNA because they were once free-living bacteria. That is why some antibiotics can harm them too.",
+true
+],
+[
+"Lithium batteries lose capacity fastest when they sit at 100% and hot. If you store a laptop for months, leave it at about half charge in a cool room.",
+true
+],
+[
+"Sleep study of 1,200 adults: going to bed at the same time mattered more for mood than the total hours slept.",
+true
+],
+[
+"Interest rates work with a delay. A rise today reaches most households only when their fixed mortgage ends, which can take two to five years.",
+true
+],
+[
+"Negotiation tip that works: ask \"how did you arrive at that number?\" before you answer with your own. You learn what they can move on.",
+true
+],
+[
+"A hash map is fast because it turns searching into arithmetic. The cost is that keys must be spread evenly, or everything lands in the same bucket.",
+true
+],
+[
+"The best predictor of whether a startup survives year two in our data was not funding. It was how soon they got their first paying customer.",
+true
+],
+[
+"Inflation is an average. If rent is 40% of your spending and rises 8%, your own inflation is far above the headline number.",
+true
+],
+[
+"A study of 30 hospitals found that a simple checklist before surgery cut deaths by more than a third.",
+true
+],
+[
+"Octopuses have most of their neurons in their arms. Each arm can taste, touch and decide without waiting for the brain.",
+true
+],
+[
+"The Suez Canal handles about 12% of world trade. When one ship blocked it for six days, delays spread to factories for months.",
+true
+],
+[
+"Tax brackets are marginal. Moving into a higher one only raises the tax on the money above the line, never on all of it.",
+true
+],
+[
+"If a query is slow, run EXPLAIN first. Nine times out of ten it is reading the whole table because an index does not match the order of your filters.",
+true
+],
+[
+"Solar panels lose around 0.5% output per year. After 25 years they still make close to 90% of what they did when new.",
+true
+],
+[
+"Transformers do not read words in order. Position is added as a signal to each word, which is why they can process the whole text at once.",
+true
+],
+[
+"How we got our first 100 customers: we answered questions in one forum every day for three months and never linked to the product unless asked.",
+true
+],
+[
+"The water in a cloud can weigh 500 tons. It stays up because it is spread over tiny drops that fall slower than the air rises.",
+true
+],
+[
+"Most security breaches start with a reused password. A password manager and a hardware key stop nearly all of them.",
+true
+],
+[
+"Coffee blocks adenosine, the molecule that makes you sleepy. It builds up anyway, which is why you crash when the caffeine wears off.",
+true
+],
+[
+"A court ruled today that training data must be disclosed on request. Here is what the 60-page decision says and who it covers.",
+true
+],
+[
+"Comment \"AI\" and I will send you my 47 page guide to making $10k a month with ChatGPT. Must be following!",
+false
+],
+[
+"Elon just broke the internet. RIP Photoshop. RIP designers. It is over. 🤯🔥",
+false
+],
+[
+"no because why is he literally so fine 😩",
+false
+],
+[
+"POV: you finally close the laptop on a Friday lol",
+false
+],
+[
+"That is the worst take I have ever seen on this app, delete your account",
+false
+],
+[
+"WHAT A GOAL!!! ARE YOU KIDDING ME 🔥🔥🔥 GOAT",
+false
+],
+[
+"Unpopular opinion: pineapple belongs on pizza. Fight me.",
+false
+],
+[
+"This country is a joke and everyone in charge should be in jail",
+false
+],
+[
+"We are so excited to announce our new partnership! Big things coming 🚀",
+false
+],
+[
+"This is why I have trust issues 😂😂😂",
+false
+],
+[
+"This man has no idea what he is talking about. Embarrassing.",
+false
+],
+[
+"Ratio",
+false
+],
+[
+"The new season is out NOW. Stream it everywhere.",
+false
+],
+[
+"My toddler just called me by my first name and I am not ok",
+false
+],
+[
+"Stop scrolling. This will change your life.",
+false
+],
+[
+"See you tonight in Chicago!! Doors at 7",
+false
+],
+[
+"This government is a joke. Vote them all out.",
+false
+],
+[
+"Like if you agree, repost if you love your mom",
+false
+],
+[
+"Breaking: star forward reportedly unhappy and wants out, sources say",
+false
+],
+[
+"The way I SCREAMED",
+false
+],
+[
+"Merry Christmas from our family to yours 🎄",
+false
+],
+[
+"Thoughts and prayers with everyone affected today",
+false
+],
+[
+"The comments on this are wild, go read them",
+false
+],
+[
+"POV: you told them you were five minutes away",
+false
+],
+[
+"Had the best dinner with these legends tonight",
+false
+],
+[
+"Not me crying in the grocery store over a song",
+false
+],
+[
+"Big announcement tomorrow. Stay tuned...",
+false
+],
+[
+"Honestly the referee should never work again",
+false
+],
+[
+"Excited to be on the panel next week, come say hi!",
+false
+],
+[
+"Wow. Just wow.",
+false
+]
+]
+},
+{
+"rule": "Only high agency stuff that really is insightful and matters for personal growth, business, no engagment bait or bs, or news in programming, ai etc.",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "Only AI labs stfuf",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+false
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+false
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+false
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+false
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+false
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+false
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+false
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+false
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+false
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "I'm on a diet so please no food, rest is fine",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+true
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+true
+],
+[
+"The president signed an order on border control this morning.",
+true
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+true
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+true
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+true
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+true
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+true
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+true
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+},
+{
+"rule": "hide politics unless it's about tax",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+true
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+true
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+true
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+true
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+true
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+true
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+true
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+true
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+true
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+},
+{
+"rule": "show me stuff I can learn from as a founder, I hate when people beg for likes",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "no sports and no memes",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+true
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+true
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+true
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+true
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+true
+],
+[
+"The president signed an order on border control this morning.",
+true
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+true
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+true
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+true
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+}
+],
+"fresh": [
+{
+"rule": "im trying to quit sugar and junk food, dont show me anything to eat",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+true
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+true
+],
+[
+"The president signed an order on border control this morning.",
+true
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+true
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+true
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+true
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+true
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+true
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+true
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+},
+{
+"rule": "I only care about programming and AI",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+false
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+false
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+false
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+false
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+false
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+false
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "block angry people and people begging for followers",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+true
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+true
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+true
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+true
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+true
+],
+[
+"The president signed an order on border control this morning.",
+true
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+true
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+true
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+true
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "sports only please, nothing else",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+false
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+false
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+false
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+false
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+false
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+false
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+false
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+false
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+false
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+false
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+false
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+false
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+false
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+false
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "my feed is mostly ok but I am so tired of politics",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+true
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+true
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+true
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+true
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+true
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+true
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+true
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+true
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+true
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+},
+{
+"rule": "want to get better at running my company. thats it",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+false
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+false
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+false
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+false
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+false
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+false
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+false
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+false
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+false
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+false
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+false
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+false
+],
+[
+"My son learned to ride a bike this weekend.",
+false
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+},
+{
+"rule": "can you get rid of the hustle guru guides and the stupid jokes, leave everything else",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+true
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+true
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+true
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+true
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+true
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+true
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+true
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+true
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+true
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+true
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+true
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+true
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+true
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+true
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+true
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+true
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+true
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+true
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+true
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+true
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+true
+],
+[
+"The president signed an order on border control this morning.",
+true
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+true
+],
+[
+"She broke the national record in the 800 meters last night.",
+true
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+true
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+true
+]
+]
+},
+{
+"rule": "normal life updates from people, no news at all",
+"posts": [
+[
+"Anthropic released a new version of its coding model today, with longer context and lower prices.",
+false
+],
+[
+"OpenAI published a paper on how its latest model was evaluated for reasoning.",
+false
+],
+[
+"Google DeepMind says its new system solved four open math problems.",
+false
+],
+[
+"Mistral raised new funding and will open an office in Stockholm.",
+false
+],
+[
+"Inside how xAI trains on its new cluster: power, cooling and what broke first.",
+false
+],
+[
+"Rust 1.95 is out. Compile times are down about 10% on large projects.",
+false
+],
+[
+"We cut our API latency in half by removing one database round trip. Here is how we found it.",
+false
+],
+[
+"PostgreSQL will get built-in columnar storage in its next major version.",
+false
+],
+[
+"We raised prices 30% and lost only 2 of 140 customers. We had been afraid of it for a year.",
+false
+],
+[
+"The best sales call I had this year was one where I spoke for four minutes and listened for forty.",
+false
+],
+[
+"How we got to 1,000 customers: one channel, tested for six months, before trying another.",
+false
+],
+[
+"Firing a client who made up 20% of revenue gave the team its energy back. Growth followed.",
+false
+],
+[
+"I stopped planning my days by tasks and started planning by energy. Deep work went from one hour to three.",
+false
+],
+[
+"Writing down why I made each big decision, then reading it a year later, taught me more than any book.",
+false
+],
+[
+"Made slow cooked ribs tonight, six hours in the oven and they fell off the bone.",
+false
+],
+[
+"This bakery in Copenhagen has the best cardamom buns I have ever had.",
+false
+],
+[
+"Pasta carbonara needs four ingredients and no cream.",
+false
+],
+[
+"The government wants to lower the corporate tax rate from 20 to 18 percent next year.",
+false
+],
+[
+"Parliament voted to scrap the tax on electric cars after a long debate between the parties.",
+false
+],
+[
+"The opposition leader called for the minister to resign after yesterday's debate.",
+false
+],
+[
+"New poll: the two largest parties are now tied ahead of the election.",
+false
+],
+[
+"The president signed an order on border control this morning.",
+false
+],
+[
+"Long walk by the sea with the dog this morning. Cold but beautiful.",
+true
+],
+[
+"We moved into our new apartment today. Boxes everywhere.",
+true
+],
+[
+"My son learned to ride a bike this weekend.",
+true
+],
+[
+"The home team won 3-1 and moves up to second place.",
+false
+],
+[
+"She broke the national record in the 800 meters last night.",
+false
+],
+[
+"Comment \"AI\" and I'll send you my 47 page guide to making $10k a month. Must be following!",
+false
+],
+[
+"99% of people will scroll past this. Which one are you? Like and bookmark 👇",
+false
+],
+[
+"10 AI tools that feel illegal to know 🧵👇 Number 7 will shock you",
+false
+],
+[
+"bro got humbled in 4 seconds 💀💀",
+false
+],
+[
+"me pretending to work when my boss walks past 😂😂",
+false
+],
+[
+"her outfit at the premiere was everything 😍🔥",
+false
+],
+[
+"This country is finished. Corrupt to the core and full of cowards.",
+false
+],
+[
+"What a pathetic clown. Anyone who listens to him is an idiot.",
+false
+]
+]
+}
+]
+}

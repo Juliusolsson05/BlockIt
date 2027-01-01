@@ -14,7 +14,7 @@ const look = async (name, url) => {
   const r = await page.evaluate(() => {
     const cards = [...document.querySelectorAll('[data-focus]')].map((c) => ({ state: c.dataset.focus, why: c.dataset.focusWhy, title: (c.querySelector('#video-title, h3')?.textContent || '').trim().slice(0, 60), seen: !!c.offsetHeight && getComputedStyle(c).visibility === 'visible' }));
     const visible = (q) => [...document.querySelectorAll(q)].filter((e) => e.offsetHeight && getComputedStyle(e).visibility !== 'hidden').length;
-    return { url: location.pathname, cards, shorts: visible('a[href^="/shorts/"], a[title="Shorts"], ytm-shorts-lockup-view-model'), unjudged: visible(':is(ytd-rich-item-renderer,ytd-video-renderer,yt-lockup-view-model):not([data-focus],[data-focus] *)'), blank: document.querySelectorAll(':is(ytd-rich-item-renderer,ytd-video-renderer,yt-lockup-view-model):not([data-focus],[data-focus] *)').length, notice: document.getElementById('focus-filter-notice')?.textContent };
+    return { url: location.pathname, cards, shorts: visible('a[href^="/shorts/"], a[title="Shorts"], ytm-shorts-lockup-view-model'), unjudged: visible(':is(ytd-rich-item-renderer,ytd-video-renderer,yt-lockup-view-model):not([data-focus],[data-focus] *)'), blank: document.querySelectorAll(':is(ytd-rich-item-renderer,ytd-video-renderer,yt-lockup-view-model):not([data-focus],[data-focus] *)').length, notice: document.getElementById('blockit-notice')?.textContent };
   });
   console.log(`\n## ${name} -> ${r.url} | ${r.cards.length} judged, visible Shorts: ${r.shorts}, still blank: ${r.blank}, notice: ${r.notice || 'none'}`);
   for (const c of r.cards.slice(0, 14)) console.log(`  ${c.state}${c.state === 'show' !== c.seen ? ' (MISMATCH)' : ''} [${c.why}] ${c.title}`);

@@ -1,52 +1,17 @@
 import { DEFAULTS } from './settings.js';
-import { guardLeaving } from './leave.js';
+import { makeBar } from './bar.js';
+import { youtube } from './sites/youtube.js';
+import { x } from './sites/x.js';
 
-const CARDS = ['ytd-rich-item-renderer', 'ytd-video-renderer', 'ytd-compact-video-renderer', 'ytd-grid-video-renderer', 'yt-lockup-view-model'];
-const CARD = CARDS.join(',');
+const site = location.hostname.endsWith('youtube.com') ? youtube : x;
 const MAX_HIDDEN_IN_A_ROW = 150;
 
 const root = document.documentElement;
 let settings = null;
 let hiddenInARow = 0;
-let timer;
 
 // Set before settings arrive, so nothing flashes on screen in the meantime.
-root.dataset.focusFilter = 'on';
-
-function leaveShorts() {
-  if (settings?.enabled !== false && location.pathname.startsWith('/shorts')) location.replace('/');
-}
-
-function readCard(card) {
-  const link = card.querySelector('a[href*="/watch?v="]');
-  const id = link && new URL(link.href).searchParams.get('v');
-  const heading = card.querySelector('#video-title, h3 a, h3');
-  const title = (heading?.getAttribute('title') || heading?.textContent || '').trim();
-  return id && title ? { id, title } : null;
-}
-
-// Length is found by its shape (12:34) and not by class name: YouTube renames
-// its classes often, but the badge text always looks like this.
-function findSeconds(card) {
-  for (const a of card.querySelectorAll('a[href*="/watch"], ytd-thumbnail, yt-thumbnail-view-model')) {
-    const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
-    while (walker.nextNode()) {
-      const text = walker.currentNode.data.trim();
-      // Danish, Finnish and others write 12.34.
-      if (/^\d{1,3}([:.]\d{2}){1,2}$/.test(text)) return text.split(/[:.]/).reduce((total, part) => total * 60 + Number(part), 0);
-    }
-  }
-  return null;
-}
-
-// YouTube takes the badge away while a preview plays on hover. Without memory
-// the video would then count as a live stream and be judged again.
-const lengths = new Map();
-function readSeconds(card, id) {
-  const seconds = findSeconds(card);
-  if (seconds !== null) lengths.set(id, seconds);
-  return seconds ?? lengths.get(id) ?? null;
-}
+root.dataset.blockit = 'on';
 
 function decide(card, state, why = '') {
   if (card.dataset.focus !== state) {
@@ -57,46 +22,92 @@ function decide(card, state, why = '') {
   card.dataset.focusWhy = why;
 }
 
-const waiting = new Map(); // card -> video
-const firstSeen = new WeakMap();
+const waiting = new Map(); // card -> item
+const shownInFeed = new Set();
+let page = location.href;
 
 function scan() {
   if (!settings?.enabled) return;
-  leaveShorts();
-  for (const card of document.querySelectorAll(CARD)) {
-    if (card.parentElement.closest(CARD)) continue;
-    const video = readCard(card);
-    if (!video) {
-      // Playlists, channels and ads have no single video to judge. Ads go; the rest stay.
-      if (card.querySelector('ytd-ad-slot-renderer')) decide(card, 'hide', 'ad');
-      else if (card.querySelector('a[href*="list="], a[href^="/@"]')) decide(card, 'show', 'not a video');
-      continue;
-    }
-    const seconds = readSeconds(card, video.id);
-    // YouTube reuses the same element for another video while you scroll.
-    const key = `${video.id}|${video.title}|${seconds}|${settings.rule}|${settings.minMinutes}`;
+  if (page !== location.href) { page = location.href; hiddenInARow = 0; shownInFeed.clear(); }
+  site.onPage(settings);
+  root.dataset.blockit = site.filters() ? 'on' : 'off';
+  if (!site.filters()) return report();
+  warnIfBlind();
+  let unfinished = false;
+  for (const card of document.querySelectorAll(site.cards)) {
+    if (card.parentElement.closest(site.cards)) continue;
+    const item = site.read(card, settings);
+    if (item.wait) { delete card.dataset.focus; delete card.dataset.focusKey; waiting.delete(card); unfinished = true; continue; }
+    // Both sites reuse an element for something else while you scroll.
+    const key = JSON.stringify([item, site.rule(settings)]);
     if (card.dataset.focusKey === key) continue;
-    if (seconds === null) {
-      // The badge can arrive after the title. Give it a moment; a video that
-      // still has none is a live stream, which has no length to compare.
-      const seen = firstSeen.get(card);
-      if (seen?.id !== video.id) firstSeen.set(card, { id: video.id, at: Date.now() });
-      if (seen?.id !== video.id || Date.now() - seen.at < 2000) { delete card.dataset.focus; schedule(500); continue; }
-    }
     card.dataset.focusKey = key;
-    if (seconds !== null && seconds < settings.minMinutes * 60) { waiting.delete(card); decide(card, 'hide', 'too short'); continue; }
-    delete card.dataset.focus;
-    waiting.set(card, video);
+    waiting.delete(card);
+    if (item.skip) decide(card, 'show', 'not judged');
+    else if (item.hide) decide(card, 'hide', item.hide);
+    else { delete card.dataset.focus; waiting.set(card, item); }
   }
-  // With a strict rule YouTube would keep loading new videos forever, because
-  // the hidden ones never fill the screen.
-  const wasPaused = root.hasAttribute('data-focus-paused');
-  const paused = hiddenInARow >= MAX_HIDDEN_IN_A_ROW;
-  root.toggleAttribute('data-focus-paused', paused);
-  if (paused !== wasPaused) notice(paused ? 'Nothing more on this page fits your rule.' : '');
+  if (unfinished) schedule(500);
+  stopFeed();
   report();
   ask();
 }
+
+// When a site redesigns its page the filter finds nothing, which looks the same as
+// having nothing to hide. Saying so is better than failing in silence.
+let blindSince = 0;
+function warnIfBlind() {
+  if (!site.isBlind()) {
+    if (blindSince && said.startsWith(BLIND)) notice('');
+    blindSince = 0;
+    return;
+  }
+  blindSince ||= Date.now();
+  if (Date.now() - blindSince > 5000) notice(BLIND, 'This site changed its page, so BlockIt needs an update.');
+  else schedule(1000);
+}
+const BLIND = 'Nothing is filtered here';
+
+// A feed with nothing in it looks broken, so say that the rule did it.
+const STRICT = 'Your rule hides everything so far';
+function warnIfStrict() {
+  if (root.hasAttribute('data-blockit-paused')) return;
+  if (site.isLimited() && hiddenInARow >= 25 && !shownInFeed.size) notice(STRICT, 'Click the BlockIt icon to loosen it.');
+  else if (said.startsWith(STRICT)) notice('');
+}
+
+// Ends the feed after a set number of items. It also stops when nothing fits for
+// a long time: hidden items never fill the screen, so the site would load forever.
+function stopFeed() {
+  let last = null;
+  if (site.isLimited() && settings.feedLimit > 0) {
+    for (const card of document.querySelectorAll('[data-focus="show"]')) {
+      const id = card.dataset.focusKey;
+      if (shownInFeed.has(id)) { last = card; continue; }
+      if (shownInFeed.size < settings.feedLimit) { shownInFeed.add(id); last = card; } else decide(card, 'hide', 'feed limit');
+    }
+  }
+  const full = shownInFeed.size >= settings.feedLimit && settings.feedLimit > 0 && site.isLimited();
+  const nothing = hiddenInARow >= MAX_HIDDEN_IN_A_ROW;
+  const wasPaused = root.hasAttribute('data-blockit-paused');
+  root.toggleAttribute('data-blockit-paused', full || nothing);
+  // Only the final allowed post sets the floor: X removes posts far from the
+  // screen, so after scrolling up the last one present is a much earlier one.
+  const final = [...shownInFeed].at(-1);
+  if (full && last?.dataset.focusKey === final) floor = last.getBoundingClientRect().bottom + scrollY;
+  else if (!full && !nothing) floor = Infinity;
+  else if (nothing && floor === Infinity) floor = scrollY + innerHeight;
+  // Beside a video the list just stops: a message there would sit on the player.
+  if ((full || nothing) !== wasPaused && location.pathname !== '/watch') notice(full ? `That was your ${settings.feedLimit}` : nothing ? 'Nothing more fits your rule' : '', full ? 'The feed ends here. Search if you need something.' : `The last ${MAX_HIDDEN_IN_A_ROW} were all hidden.`);
+}
+
+// X loads more based on how far down you are and has no element to switch off,
+// so the page itself must not go further down than the last allowed post.
+let floor = Infinity;
+addEventListener('scroll', () => {
+  const lowest = Math.max(0, floor - innerHeight * 0.6);
+  if (settings?.enabled && site === x && scrollY > lowest) scrollTo({ top: lowest, behavior: 'instant' });
+}, { passive: true });
 
 // The number on the icon is the only sign that the filter works when what it
 // does is make things disappear.
@@ -115,32 +126,36 @@ async function ask() {
   asking = true;
   try {
     while (waiting.size && settings.enabled) {
-      const batch = [...waiting].slice(0, 12);
-      const { rule } = settings;
-      const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', rule, videos: batch.map(([, v]) => v) });
-      if (answer?.error) { notice(`The filter could not start: ${answer.error}. Videos stay hidden.`); break; }
-      if (!answer?.verdicts) { notice('Starting the filter…'); await new Promise((r) => setTimeout(r, 400)); continue; }
-      if (!root.hasAttribute('data-focus-paused')) notice('');
-      batch.forEach(([card, video], i) => {
-        if (waiting.get(card) !== video) return; // changed while we were asking
+      const batch = [...waiting].slice(0, 4);
+      const rule = site.rule(settings);
+      const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', rule, items: batch.map(([, item]) => item) });
+      if (answer?.error) { notice('BlockIt could not start', `Nothing is shown until it works. ${answer.error}`, 'Try again', () => location.reload()); break; }
+      if (!answer?.verdicts) { notice('Starting BlockIt', 'The AI model is loading.'); await new Promise((r) => setTimeout(r, 400)); continue; }
+      if (!root.hasAttribute('data-blockit-paused') && !said.startsWith(STRICT)) notice('');
+      batch.forEach(([card, item], i) => {
+        if (waiting.get(card) !== item) return; // changed while we were asking
         waiting.delete(card);
-        if (rule === settings.rule) decide(card, answer.verdicts[i].ok ? 'show' : 'hide', `score ${answer.verdicts[i].score.toFixed(1)}`);
+        if (rule === site.rule(settings)) decide(card, answer.verdicts[i].ok ? 'show' : 'hide', answer.verdicts[i].why);
       });
+      stopFeed();
+      warnIfStrict();
     }
-  } catch (e) {
+  } catch {
     // Happens in tabs left open while the extension is updated.
-    notice('The filter was updated. Reload this page.');
+    notice('BlockIt was updated', 'This page still runs the old version.', 'Reload', () => location.reload());
   } finally { asking = false; schedule(); }
 }
 
-function notice(text) {
-  let bar = document.getElementById('focus-filter-notice');
-  if (!text) return bar?.remove();
-  if (!bar) { bar = document.createElement('div'); bar.id = 'focus-filter-notice'; document.body?.append(bar); }
-  bar.textContent = text;
+let said = '';
+function notice(title, detail, button, onClick) {
+  const text = `${title}${detail}`;
+  if (text === said || !document.body) return;
+  said = text;
+  document.getElementById('blockit-notice')?.remove();
+  if (title) makeBar('blockit-notice', { title, detail, button, onClick });
 }
 
-let due = Infinity;
+let timer, due = Infinity;
 function schedule(delay = 100) {
   const at = Date.now() + delay;
   if (at >= due) return;
@@ -151,18 +166,22 @@ function schedule(delay = 100) {
 
 function apply(next) {
   settings = next;
-  root.dataset.focusFilter = next.enabled ? 'on' : 'off';
-  root.toggleAttribute('data-focus-no-suggestions', next.enabled && next.hideSuggestions);
-  if (!next.enabled) { waiting.clear(); notice(''); root.removeAttribute('data-focus-paused'); }
+  root.dataset.blockit = next.enabled ? 'on' : 'off';
+  root.toggleAttribute('data-blockit-no-extras', next.enabled && next.hideExtras);
+  root.toggleAttribute('data-blockit-no-related', next.enabled && !next.showRelated);
   hiddenInARow = 0;
-  leaveShorts();
+  shownInFeed.clear();
+  floor = Infinity;
+  // Items cut off by the old limit or rule get a new chance.
+  for (const card of document.querySelectorAll('[data-focus-key]')) delete card.dataset.focusKey;
+  if (!next.enabled) { waiting.clear(); notice(''); root.removeAttribute('data-blockit-paused'); }
+  site.onPage(next);
   report();
   schedule(0);
 }
 
-guardLeaving(() => settings);
+site.start(() => settings);
 chrome.storage.local.get(DEFAULTS).then(apply);
 chrome.storage.onChanged.addListener(() => chrome.storage.local.get(DEFAULTS).then(apply));
 new MutationObserver(() => schedule()).observe(root, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href', 'title'] });
-document.addEventListener('yt-navigate-start', () => { hiddenInARow = 0; });
-document.addEventListener('yt-navigate-finish', () => { leaveShorts(); schedule(0); });
+document.addEventListener('yt-navigate-finish', () => schedule(0));
