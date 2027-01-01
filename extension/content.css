@@ -1,11 +1,12 @@
 /* Not judged yet: keeps its space but shows nothing, so junk never flashes by. */
-html[data-blockit="on"] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, yt-lockup-view-model, article[data-testid="tweet"]):not([data-focus="show"], [data-focus="show"] *) { visibility: hidden !important; }
+html[data-blockit="on"] :is(ytd-rich-item-renderer, ytd-video-renderer, ytd-compact-video-renderer, ytd-grid-video-renderer, yt-lockup-view-model, article[data-testid="tweet"], [role="article"][data-href*="/status/"]):not([data-focus="show"], [data-focus="show"] *) { visibility: hidden !important; }
 html[data-blockit="on"] [data-focus="hide"] { display: none !important; }
 
 /* The feed has ended. */
 html[data-blockit="on"][data-blockit-paused] ytd-continuation-item-renderer:not(ytd-comments *) { display: none !important; }
 /* X would load more to fill the gap, so these keep their space. */
 html[data-blockit="on"] article[data-testid="tweet"][data-focus-why="feed limit"] { display: flex !important; visibility: hidden !important; }
+html[data-blockit="on"] [role="article"][data-focus-why="feed limit"] { display: block !important; visibility: hidden !important; }
 
 /* YouTube Shorts: shelves, single items, menu entries, channel tab. */
 html[data-blockit="on"] :is(
@@ -42,6 +43,7 @@ html[data-blockit-no-extras] :is(
   [data-testid="trend"],
   [data-testid="news_sidebar"],
   [data-testid="AppTabBar_Explore_Link"],
+  a[href="/explore"],
   [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]):not(:has(article)):has(~ * article)
 ) { display: none !important; }
 

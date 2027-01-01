@@ -15,5 +15,8 @@ for (const [rule, show, hide] of [
 
 test('quality words are not mistaken for topics on X', () => {
   assert.deepEqual(splitQuality(parseRule('Only interesting posts that share knowledge. No slop')), { quality: true, show: [], hide: [] });
+  // A topic next to a quality word must survive it, and "does not" is not a topic.
+  assert.deepEqual(splitQuality(parseRule('Only really good business insights no junk or stuff that does not teach me anything')), { quality: true, show: ['business'], hide: [] });
+  assert.deepEqual(splitQuality(parseRule('only machine learning')), { quality: false, show: ['machine learning'], hide: [] });
   assert.deepEqual(splitQuality(parseRule('Only startups and economics, no politics')), { quality: false, show: ['startups', 'economics'], hide: ['politics'] });
 });

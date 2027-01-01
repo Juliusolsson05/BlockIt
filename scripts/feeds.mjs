@@ -39,12 +39,19 @@ const xPage = await open('https://x.com/home', `
     setTimeout(() => { const t = document.querySelector('a[href$="/' + (1000 + n) + '"]').parentElement.querySelector('[data-testid=tweetText]'); if (!t.textContent) t.textContent = posts[n % posts.length] + ' (' + n + ')'; });
     return '<div data-testid="cellInnerDiv">' + (n % 10 === 9 ? '<div data-testid="placementTracking">' + article + '</div>' : article) + '</div>'; }`, byPosition));
 
+// The page X is moving to, copied from a public profile in January 2027.
+const newX = await open('https://x.com/home', '<nav><a href="/explore" data-testid="AppTabBar_Explore_Link">Explore</a></nav><input id="search"><ul id="list"></ul>',
+  `const posts = ${JSON.stringify(posts).replaceAll('<', '\\u003c')};` + endless(`(n) => {
+    setTimeout(() => { const t = document.getElementById('p' + n + '-text'); if (!t.textContent) t.textContent = posts[n % posts.length] + ' (' + n + ')'; });
+    return '<li><div role="article" data-href="/user' + n + '/status/' + (1000 + n) + '" style="min-height:180px"><article role="none"><a href="/user' + n + '/status/' + (1000 + n) + '">' + (n % 10 === 9 ? '</a><span class="ad">Ad</span>' : '1h</a>') + '<div dir="auto" lang="en"><span id="p' + n + '-text"></span></div></article></div></li>'; }`, byPosition));
+const unknownX = await open('https://x.com/home', Array.from({ length: 5 }, (_, i) => `<p><a href="/a/status/${i}">A post in a page nobody has seen yet</a></p>`).join(''), '');
+
 const ytPage = await open('https://www.youtube.com/', '<div id="list"></div><ytd-continuation-item-renderer>loading</ytd-continuation-item-renderer>',
   `const videos = ${JSON.stringify(videos).replaceAll('<', '\\u003c')};` + endless(`(n) => {
     const v = videos[n % videos.length], id = v.id;
     return '<ytd-rich-item-renderer style="display:block;height:180px"><a href="/watch?v=' + id + '&n=' + n + '"><span>' + (n % 5 === 4 ? '4:10' : '25:10') + '</span></a><h3>' + v.title.replaceAll('<', '') + ' ' + n + '</h3></ytd-rich-item-renderer>'; }`, byLoader));
 
-for (const [name, page] of [['X', xPage], ['YouTube', ytPage]]) {
+for (const [name, page] of [['X', xPage], ['New X', newX], ['YouTube', ytPage]]) {
   await page.bringToFront();
   await wait(3000);
   for (let i = 0; i < 24; i++) { await page.evaluate(() => scrollBy(0, 700)); await wait(350); }
@@ -53,7 +60,7 @@ for (const [name, page] of [['X', xPage], ['YouTube', ytPage]]) {
     const cards = [...document.querySelectorAll('[data-focus]')];
     return {
       shown: cards.filter(seen).length, short: cards.filter((c) => seen(c) && c.textContent.includes('4:10')).length,
-      ads: cards.filter((c) => seen(c) && c.closest('[data-testid=placementTracking]')).length,
+      ads: cards.filter((c) => seen(c) && (c.closest('[data-testid=placementTracking]') || c.querySelector('.ad'))).length,
       trends: seen(document.getElementById('trends')) || seen(document.getElementById('follow')) || seen(document.querySelector('[data-testid=AppTabBar_Explore_Link]')),
       search: seen(document.getElementById('search')), total: document.querySelectorAll('#list > *').length, y: scrollY,
       notice: document.getElementById('blockit-notice')?.textContent,
@@ -65,14 +72,19 @@ for (const [name, page] of [['X', xPage], ['YouTube', ytPage]]) {
   await wait(1500);
   const later = await look();
   check(`${name} stops loading more`, later.total === end.total && later.total < 600, `${end.total} then ${later.total} items loaded`);
-  if (name === 'X') {
-    check('X hides trends, keeps search', !end.trends && end.search, `trends ${end.trends}, search ${end.search}`);
+  if (name !== 'YouTube') {
+    check(`${name} hides trends, keeps search`, !end.trends && end.search, `trends ${end.trends}, search ${end.search}`);
     await page.evaluate(() => scrollTo(0, 0)); await wait(500);
     for (let i = 0; i < 24; i++) { await page.evaluate(() => scrollBy(0, 700)); await wait(60); }
     const again = await look();
-    check('X lets you scroll back to the same end', Math.abs(again.y - end.y) < 50, `${end.y} then ${again.y}`);
+    check(`${name} lets you scroll back to the same end`, Math.abs(again.y - end.y) < 50, `${end.y} then ${again.y}`);
   }
 }
+
+await unknownX.bringToFront();
+await wait(7000);
+const warning = await unknownX.evaluate(() => document.getElementById('blockit-notice')?.textContent);
+check('Says so when a page is not recognised', /Nothing is filtered here/.test(warning), warning);
 
 // Recommendations next to a video: gone by default, and filtered once allowed.
 const mixed = [...videos.slice(0, 12), ...unwanted.slice(0, 12)];

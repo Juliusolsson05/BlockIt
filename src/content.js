@@ -32,6 +32,7 @@ function scan() {
   site.onPage(settings);
   root.dataset.blockit = site.filters() ? 'on' : 'off';
   if (!site.filters()) return report();
+  warnIfBlind();
   let unfinished = false;
   for (const card of document.querySelectorAll(site.cards)) {
     if (card.parentElement.closest(site.cards)) continue;
@@ -51,6 +52,21 @@ function scan() {
   report();
   ask();
 }
+
+// When a site redesigns its page the filter finds nothing, which looks the same as
+// having nothing to hide. Saying so is better than failing in silence.
+let blindSince = 0;
+function warnIfBlind() {
+  if (!site.isBlind()) {
+    if (blindSince && said.startsWith(BLIND)) notice('');
+    blindSince = 0;
+    return;
+  }
+  blindSince ||= Date.now();
+  if (Date.now() - blindSince > 5000) notice(BLIND, 'This site changed its page, so BlockIt needs an update.');
+  else schedule(1000);
+}
+const BLIND = 'Nothing is filtered here';
 
 // Ends the feed after a set number of items. It also stops when nothing fits for
 // a long time: hidden items never fill the screen, so the site would load forever.
