@@ -1,9 +1,10 @@
 {
   "name": "blockit",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "model": "node scripts/get_model.mjs",
     "build": "node scripts/build.mjs",
     "test": "node --test test/*.test.js",
     "bench": "node scripts/bench.mjs",

@@ -1,5 +1,4 @@
 import { DEFAULTS, HOLD_MS } from './settings.js';
-import { parseRule } from './rule.js';
 
 // Chrome reads this popup from the folder each time, but keeps the page filter in
 // memory until the extension is reloaded. Without this check the popup looks new
@@ -36,24 +35,41 @@ function read(name) {
   return field.type === 'number' ? Number(field.value) : field.value.trim();
 }
 
-// Shows how a rule was understood, because a misread rule would hide the wrong things.
-function explain(name) {
-  const { show, hide } = parseRule(read(name));
-  const line = (text) => Object.assign(document.createElement('div'), { textContent: text });
-  const understood = show.length + hide.length > 0;
-  $(`${name}-meaning`).replaceChildren(...(understood
-    ? [line(`Shows: ${show.join(', ') || 'everything else'}`), ...(hide.length ? [line(`Hides: ${hide.join(', ')}`)] : [])]
-    : [line('Name at least one topic to show or hide.')]));
-  return understood;
+// Shows how the AI understood a rule, because a misread rule would hide the wrong things.
+const line = (text) => Object.assign(document.createElement('div'), { textContent: text });
+const latest = {};
+async function explain(name) {
+  const rule = read(name), box = $(`${name}-meaning`);
+  if (latest[name] === rule) return;
+  latest[name] = rule;
+  if (!rule) return box.replaceChildren(line('Write what you want to see, or what should go.'));
+  box.replaceChildren(line('Reading your rule…'));
+  // Waits for a pause in the typing.
+  await new Promise((r) => setTimeout(r, 600));
+  let answer;
+  while (latest[name] === rule) {
+    answer = await chrome.runtime.sendMessage({ to: 'background', type: 'plan', rule });
+    if (!answer?.loading) break;
+    box.replaceChildren(line('The AI is starting…'));
+    await new Promise((r) => setTimeout(r, 300));
+  }
+  if (latest[name] !== rule) return;
+  if (!answer?.plan) return box.replaceChildren(line(answer?.error || 'The AI could not read this. Try other words.'));
+  const { keep, want, remove } = answer.plan;
+  box.replaceChildren(...[
+    keep ? 'Keeps everything, except what it hides.' : `Only shows: ${want.join('; ')}`,
+    remove.length && `Hides: ${remove.join('; ')}`,
+    keep && want.length && `Always keeps: ${want.join('; ')}`,
+  ].filter(Boolean).map(line));
 }
 
 function draw() {
-  const understood = SITES.map(explain).every(Boolean);
+  SITES.forEach(explain);
+  const empty = SITES.find((name) => !read(name));
   const changed = FIELDS.some((name) => read(name) !== saved[name]);
-  $('save').disabled = !understood || !changed || !$('form').checkValidity();
+  $('save').disabled = Boolean(empty) || !changed || !$('form').checkValidity();
   // The rule at fault can be on the tab you are not looking at.
-  const unclear = SITES.find((name) => !explain(name));
-  $('save').textContent = unclear ? `Your ${$(`tab-${unclear}`).textContent} rule names no topic` : changed ? 'Save' : 'Saved';
+  $('save').textContent = empty ? `Your ${$(`tab-${empty}`).textContent} rule is empty` : changed ? 'Save' : 'Saved';
 }
 
 async function refresh() {

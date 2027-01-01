@@ -1,5 +1,4 @@
-These files come from TinyCLIP-ViT-40M-32-Text-19M by Microsoft, MIT licence. See LICENSE in this folder.
-Original: https://github.com/microsoft/Cream/tree/main/TinyCLIP
-Taken from its ONNX conversion at https://huggingface.co/onnx-community/TinyCLIP-ViT-40M-32-Text-19M-LAION400M-ONNX
-Changes: split into a text half and a thumbnail half, and stored in 4-bit and 16-bit weights.
-scripts/build_models.py makes both. Not endorsed by Microsoft.
+Qwen3.5-4B by the Qwen team at Alibaba Cloud, Apache licence 2.0. See LICENSE in this folder.
+Original: https://huggingface.co/Qwen/Qwen3.5-4B
+Used unchanged in its 4-bit ONNX form from https://huggingface.co/onnx-community/Qwen3.5-4B-ONNX-OPT
+The large files are not in the repository; npm run model downloads them. Not endorsed by Alibaba Cloud.

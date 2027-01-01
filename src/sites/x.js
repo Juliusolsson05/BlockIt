@@ -1,5 +1,3 @@
-import { keepsMost } from '../rule.js';
-
 // Places where you went for something specific, or where a hidden post would be a
 // message you miss.
 const UNFILTERED = /^\/(notifications|messages|settings|compose|jobs|i\/(bookmarks|chat|grok))/;
@@ -56,8 +54,6 @@ export const x = {
     if (open && (id === open[2] || author.toLowerCase() === open[1].toLowerCase())) return { skip: true };
     // Not innerText: that is empty while the post is invisible, which it is until judged.
     const text = [...card.querySelectorAll(card.dataset.href ? 'div[lang]' : '[data-testid="tweetText"]')].map((part) => part.textContent).join('\n').trim();
-    // A picture alone cannot be judged, so it follows what the rule does by default.
-    if (!text) return keepsMost(settings.postRule) ? { skip: true } : { hide: 'no text' };
     return { id, text: text.replace(/https?:\/\/\S+/g, '').trim() };
   },
 

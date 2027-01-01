@@ -38,5 +38,11 @@ npm run leave   # waits out the 10 seconds on a stand-in video page
 
 ## Model
 
-TinyCLIP by Microsoft, under the MIT licence, made smaller for the browser (52 MB).
-See [extension/models/NOTICE](extension/models/NOTICE) and [LICENSE](extension/models/LICENSE).
+Qwen3.5-4B by Alibaba's Qwen team, under the Apache 2.0 licence, run as a language model in Chrome.
+`npm run model` downloads it (2.8 GB) from Hugging Face. See [NOTICE](extension/models/NOTICE).
+
+It reads your sentence once and turns it into a plan: what to keep, what to hide, and what happens to
+the rest. The settings window shows that plan. Every post then gets a plain yes-or-no question.
+
+Smaller models were tried. On the same rules, 0.6B and 0.8B were no better than guessing and 2B often
+misread the sentence.

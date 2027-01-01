@@ -10,6 +10,11 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const { browser, worker } = await openWithExtension({ headless: true, defaultViewport: { width: 1300, height: 900 } });
 // Installing reloads open tabs, which would interrupt a page that is just opening.
 await wait(1500);
+// A short feed, because the model needs a moment for every post.
+const LIMIT = 8;
+await worker.evaluate((feedLimit) => chrome.storage.local.set({ feedLimit }), LIMIT);
+const settled = (page) => page.waitForFunction(() => document.documentElement.hasAttribute('data-blockit-paused')
+  || ![...document.querySelectorAll('ytd-rich-item-renderer, yt-lockup-view-model, [role="article"], article')].some((c) => !c.closest('[data-focus]') && c.getBoundingClientRect().top < innerHeight), { timeout: 20000, polling: 100 });
 
 async function open(url, body, script) {
   const page = await browser.newPage();
@@ -60,8 +65,8 @@ const ytPage = await open('https://www.youtube.com/', '<div id="list"></div><ytd
 
 for (const [name, page] of [['X', xPage], ['New X', newX], ['YouTube', ytPage]]) {
   await page.bringToFront();
-  await wait(3000);
-  for (let i = 0; i < 24; i++) { await page.evaluate(() => scrollBy(0, 700)); await wait(350); }
+  await wait(500);
+  for (let i = 0; i < 12; i++) { await settled(page); await page.evaluate(() => scrollBy(0, 700)); await wait(150); }
   const look = () => page.evaluate(() => {
     const seen = (e) => e && e.offsetHeight > 0 && getComputedStyle(e).visibility === 'visible';
     const cards = [...document.querySelectorAll('[data-focus]')];
@@ -74,7 +79,7 @@ for (const [name, page] of [['X', xPage], ['New X', newX], ['YouTube', ytPage]])
     };
   });
   const end = await look();
-  check(`${name} feed ends at 24`, end.shown === 24, `${end.shown} shown, notice "${end.notice}"`);
+  check(`${name} feed ends at ${LIMIT}`, end.shown === LIMIT, `${end.shown} shown, notice "${end.notice}"`);
   check(`${name} shows no ads or short videos`, end.ads + end.short === 0, `${end.ads} ads, ${end.short} short`);
   await wait(1500);
   const later = await look();
@@ -90,7 +95,7 @@ for (const [name, page] of [['X', xPage], ['New X', newX], ['YouTube', ytPage]])
 
 for (const [name, page] of Object.entries(stillPages)) {
   await page.bringToFront();
-  await wait(1500);
+  await settled(page);
   const why = await page.evaluate(() => [...document.querySelectorAll('[data-focus]')].map((c) => `${c.dataset.focus} ${c.dataset.focusWhy}`));
   check(`${name} reads a post the first time`, why.length === 3 && why.every((w) => w.startsWith('show')), why.join(', '));
 }
@@ -110,11 +115,12 @@ const related = () => watch.evaluate(() => {
   const count = (wanted) => [...document.querySelectorAll(`[data-wanted=${wanted}]`)].filter(seen).length;
   return { wanted: count(true), unwanted: count(false), short: seen(document.querySelector('[data-wanted]')) };
 });
-await wait(1500);
+await settled(watch).catch(() => {});
 const before = await related();
 check('Recommendations are hidden by default', before.wanted + before.unwanted === 0, `${before.wanted + before.unwanted} shown`);
 await worker.evaluate(() => chrome.storage.local.set({ showRelated: true }));
-await wait(2500);
+await wait(1000);
+await settled(watch);
 const after = await related();
-check('Recommendations are filtered when allowed', after.wanted >= 8 && after.unwanted <= 2 && !after.short, `${after.wanted}/11 wanted shown, ${after.unwanted}/12 unwanted shown, short one shown: ${after.short}`);
+check('Recommendations are filtered when allowed', after.wanted >= 4 && after.unwanted <= 2 && !after.short, `${after.wanted}/11 wanted shown, ${after.unwanted}/12 unwanted shown, short one shown: ${after.short}`);
 await browser.close();

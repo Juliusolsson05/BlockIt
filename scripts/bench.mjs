@@ -1,33 +1,28 @@
-// Scores the built extension on hand-labelled real videos, through the same
-// messages the YouTube page sends. Run after changing a model, rule.js or a cutoff.
-import fs from 'node:fs';
+// Scores the built extension on posts and videos with known answers, through the same
+// messages the pages send. "fresh" rules were written before, and never used for, tuning.
+//   npm run bench -- [tuned|fresh|videos]
+import { readFileSync } from 'node:fs';
 import { openWithExtension, ask } from './chrome.mjs';
 
+const json = (name) => JSON.parse(readFileSync(`test/${name}.json`));
+const sets = { ...json('rules'), videos: json('videos').map(({ rule, show, hide }) => ({ rule, posts: [...show.map((v) => [v.title, true]), ...hide.map((v) => [v.title, false])] })) };
 const { browser, id } = await openWithExtension({ headless: true });
 const page = await browser.newPage();
 await page.goto(`chrome-extension://${id}/popup.html`);
-let t = performance.now();
+const start = performance.now();
 await ask(page, { type: 'status' });
-console.log(`model ready ${((performance.now() - t) / 1000).toFixed(1)}s`);
-const all = [];
-for (const set of JSON.parse(fs.readFileSync('test/videos.json'))) {
-  const videos = [...set.show, ...set.hide], scores = [], oks = [];
-  t = performance.now();
-  for (let i = 0; i < videos.length; i += 12) {
-    const { verdicts } = await ask(page, { type: 'judge', kind: 'video', rule: set.rule, items: videos.slice(i, i + 12).map((v) => ({ id: v.id, text: v.title })) });
-    for (const v of verdicts) { scores.push(v.score); oks.push(v.ok); }
+console.log(`model ready after ${((performance.now() - start) / 1000).toFixed(1)}s`);
+for (const name of process.argv[2] ? [process.argv[2]] : Object.keys(sets)) {
+  const began = performance.now();
+  let total = 0, count = 0;
+  for (const { rule, posts } of sets[name]) {
+    const { verdicts } = await ask(page, { type: 'judge', rule, items: posts.map(([text], i) => ({ id: i, text })) });
+    const good = posts.filter(([, keep]) => keep).length, bad = posts.length - good;
+    const kept = posts.filter(([, keep], i) => keep && verdicts[i].ok).length, hid = posts.filter(([, keep], i) => !keep && !verdicts[i].ok).length;
+    total += (kept / good + hid / bad) / 2; count += posts.length;
+    console.log(`  kept ${kept}/${good}, hid ${hid}/${bad}  ${rule.slice(0, 80)}`);
+    if (process.env.MISSES) posts.forEach(([text, keep], i) => { if (keep !== verdicts[i].ok) console.log(`      ${keep ? 'lost' : 'leaked'} [${verdicts[i].why}] ${text.slice(0, 80)}`); });
   }
-  const ms = (performance.now() - t) / videos.length, n = set.show.length;
-  const show = oks.slice(0, n).filter(Boolean).length, hide = oks.slice(n).filter((x) => !x).length;
-  console.log(`${set.name.padEnd(10)} showed ${show}/${n} wanted, hid ${hide}/${set.hide.length} unwanted, ${ms.toFixed(0)}ms per video`);
-  videos.forEach((v, i) => { if (oks[i] !== (i < n)) console.log(`   ${i < n ? 'lost  ' : 'leaked'} ${scores[i].toFixed(1).padStart(6)}  ${v.title.slice(0, 80)}`); });
-  all.push({ name: set.name, show: scores.slice(0, n), hide: scores.slice(n) });
+  console.log(`${name}: ${(total / sets[name].length).toFixed(2)} of 1, ${((performance.now() - began) / count).toFixed(0)} ms each\n`);
 }
-// "Keep most" on posts that were never trained on.
-const posts = JSON.parse(fs.readFileSync('test/keep-most.json'));
-for (const [kind, texts] of Object.entries(posts)) {
-  const { verdicts } = await ask(page, { type: 'judge', kind: 'post', rule: 'Keep most posts, but remove engagement bait, dopamine slop and negativity', items: texts.map((text, i) => ({ id: kind + i, text })) });
-  console.log(`keep most: ${verdicts.filter((v) => v.ok).length}/${texts.length} ${kind} posts shown`);
-}
-if (process.env.SWEEP) for (const c of [-6, -4, -3, -2, -1, 0, 1, 1.5, 2, 3, 4]) console.log(c, all.map((s) => { const up = s.name.includes('excl') ? (x) => x <= c : (x) => x > c; return `${s.name}: ${s.show.filter(up).length}/${s.show.length} ${s.hide.filter((x) => !up(x)).length}/${s.hide.length}`; }).join(' | '));
 await browser.close();

@@ -126,16 +126,16 @@ async function ask() {
   asking = true;
   try {
     while (waiting.size && settings.enabled) {
-      const batch = [...waiting].slice(0, 12);
+      const batch = [...waiting].slice(0, 4);
       const rule = site.rule(settings);
-      const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', kind: site.kind, rule, items: batch.map(([, item]) => item) });
+      const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', rule, items: batch.map(([, item]) => item) });
       if (answer?.error) { notice('BlockIt could not start', `Nothing is shown until it works. ${answer.error}`, 'Try again', () => location.reload()); break; }
-      if (!answer?.verdicts) { notice('Starting BlockIt', 'This takes a few seconds.'); await new Promise((r) => setTimeout(r, 400)); continue; }
+      if (!answer?.verdicts) { notice('Starting BlockIt', 'The AI model is loading.'); await new Promise((r) => setTimeout(r, 400)); continue; }
       if (!root.hasAttribute('data-blockit-paused') && !said.startsWith(STRICT)) notice('');
       batch.forEach(([card, item], i) => {
         if (waiting.get(card) !== item) return; // changed while we were asking
         waiting.delete(card);
-        if (rule === site.rule(settings)) decide(card, answer.verdicts[i].ok ? 'show' : 'hide', `score ${answer.verdicts[i].score.toFixed(1)}`);
+        if (rule === site.rule(settings)) decide(card, answer.verdicts[i].ok ? 'show' : 'hide', answer.verdicts[i].why);
       });
       stopFeed();
       warnIfStrict();

@@ -15,6 +15,8 @@
   .meaning { min-height: 38px; margin: 8px 0 6px; color: var(--soft); font-size: 13px; } .meaning div { overflow-wrap: anywhere; }
   .row { display: flex; align-items: center; justify-content: space-between; min-height: 36px; border-top: 1px solid var(--edge); }
   .row label { flex: 1; } .row input[type=number] { width: 62px; height: 28px; border: 0; border-radius: 10px; background: var(--well); box-shadow: inset 0 1px 3px #0000001f, inset 0 0 0 1px var(--edge); color: inherit; font: inherit; font-weight: 600; text-align: center; appearance: textfield; } .row input::-webkit-inner-spin-button { display: none; } .row input[type=checkbox] { width: 21px; height: 21px; accent-color: var(--ink); } .row input:invalid { box-shadow: inset 0 0 0 2px #ff3b30; }
+  summary { cursor: pointer; list-style: none; } summary::after { content: ""; width: 8px; height: 8px; margin-right: 7px; border: solid var(--soft); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } [open] > summary::after { transform: rotate(-135deg); }
+  .meaning { max-height: 150px; overflow-y: auto; } .meaning div + div { margin-top: 4px; }
   #save { width: 100%; min-height: 42px; margin-top: 6px; border-radius: 99px; background: var(--ink); color: var(--paper); font-weight: 600; } #save:disabled { background: var(--well); color: var(--soft); cursor: default; }
   /* Glass: a pale metal rim around a thick dark pane. */
   .glass { position: relative; display: block; width: 100%; height: 62px; margin-top: 12px; padding: 4px; border-radius: 99px; background: linear-gradient(#bdbdc4, #fcfcfd); box-shadow: 0 -1px 2px #48485333, 0 10px 18px -9px #0009, 0 2px 5px #0002; color: #fff; font-size: 16px; font-weight: 650; text-shadow: 0 1px 2px #000a; user-select: none; -webkit-user-select: none; touch-action: none; transition: transform .2s; }
@@ -40,11 +42,13 @@
     <textarea id="postRule" spellcheck="false"></textarea>
     <div class="meaning" id="postRule-meaning" aria-live="polite"></div>
   </div>
+  <details><summary class="row">More settings</summary>
   <div class="row"><label for="minMinutes">Shortest video, in minutes</label><input id="minMinutes" type="number" min="0" max="600" required></div>
   <div class="row"><label for="leaveSeconds">Wait to leave a video, in seconds</label><input id="leaveSeconds" type="number" min="0" max="120" required></div>
   <div class="row"><label for="feedLimit">Videos or posts before the feed ends</label><input id="feedLimit" type="number" min="1" max="500" required></div>
   <div class="row"><label for="showRelated">Recommend videos that fit, next to a video</label><input id="showRelated" type="checkbox"></div>
   <div class="row"><label for="hideExtras">Hide comments, trends and Explore</label><input id="hideExtras" type="checkbox"></div>
+  </details>
   <button id="save" disabled>Save</button>
 </form>
 <button class="glass" id="off" hidden><span><i></i><b>Hold 20 seconds to turn off</b></span></button>
