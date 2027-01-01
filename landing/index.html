@@ -123,7 +123,7 @@ footer { border-top: 1px solid #ececef; padding: 34px 0 50px; font-size: 15px; }
     <div class="wrap"><p class="lead">The side feed and the comments are gone. Turn recommendations back on and you only get ones that fit your rule. Leaving takes 10 seconds.</p></div>
   </div></section>
 
-  <section id="x"><div class="wrap"><header><h2>X without the bait.</h2><p class="lead">A post stays if it teaches you something. Ads, trends and “Who to follow” go too.</p></header><div id="posts">
+  <section id="x"><div class="wrap"><header><h2>X without the bait.</h2><p class="lead">Say what you want, in your own words. Ads, trends and “Who to follow” go too.</p></header><div id="posts">
     <p class="post bad">Comment “AI” and I’ll send you my guide to $10k a month 🚀</p>
     <p class="post">Most founders price too low because they start from cost. Start from what the result is worth to the customer.</p>
     <p class="post bad">RIP designers. It’s over. 🤯</p>
@@ -143,17 +143,18 @@ footer { border-top: 1px solid #ececef; padding: 34px 0 50px; font-size: 15px; }
     <div class="drop"><span class="mark big" data-reel="9"></span></div>
     <h2>Put it in your Chrome.</h2>
     <ol>
-      <li><h3>Build it</h3><p>You need Node 20 or newer.</p><div class="code"><pre tabindex="0" id="cmd">git clone https://github.com/Juliusolsson05/BlockIt.git
+      <li><h3>Build it</h3><p>You need Node 20 or newer. The AI model is a 2.8 GB download, once.</p><div class="code"><pre tabindex="0" id="cmd">git clone https://github.com/Juliusolsson05/BlockIt.git
 cd BlockIt
 npm install
+npm run model
 npm run build</pre><button type="button" id="copy">Copy</button></div></li>
       <li><h3>Turn on Developer mode</h3><p>It’s the switch at the top right of chrome://extensions. You need Chrome 137 or newer.</p></li>
-      <li><h3>Click “Load unpacked”</h3><p>Pick the folder called extension. It takes about 70 MB.</p></li>
+      <li><h3>Click “Load unpacked”</h3><p>Pick the folder called extension.</p></li>
     </ol>
-    <p class="facts">It makes mistakes. In small tests it hid 49 of 49 unwanted videos and kept 37 of 40 good ones. On X it hid 38 of 44 bad posts and kept 5 of 5 good ones.</p>
+    <p class="facts">It makes mistakes. In small tests it kept 138 of 138 good videos and hid 166 of 172 unwanted ones. With “keep most posts, but no bait, slop or negativity” it kept 30 of 30 normal posts and hid 25 of 30 bad ones.</p>
   </div></section>
 </main>
-<footer><div class="wrap"><span class="brand"><span class="mark" data-reel="3"></span>BlockIt</span><div><p>Uses TinyCLIP by Microsoft under the MIT licence. Not made or endorsed by Microsoft, YouTube, X or the channels shown. The videos are real examples of what a rule keeps or hides, not a verdict on the people who made them. The posts are made up.</p>
+<footer><div class="wrap"><span class="brand"><span class="mark" data-reel="3"></span>BlockIt</span><div><p>Uses Qwen3.5-4B by Alibaba Cloud under the Apache 2.0 licence. Not made or endorsed by Alibaba Cloud, YouTube, X or the channels shown. The videos are real examples of what a rule keeps or hides, not a verdict on the people who made them. The posts are made up.</p>
 <details><summary>Video credits</summary><p>Thumbnails from these videos, made smaller, used under <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p><ul id="credits"></ul></details></div></div></footer>
 </div>
 

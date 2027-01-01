@@ -1,11 +1,11 @@
 # BlockIt
 
 A Chrome extension that keeps only what is worth your time on YouTube and X. You describe what
-you want in plain words, and a small AI model on your own computer hides the rest.
+you want in plain words, and a language model on your own computer hides the rest.
 
-- YouTube: hides videos that do not fit your rule, judged by title and thumbnail, plus Shorts and
+- YouTube: hides videos that do not fit your rule, judged by title, plus Shorts and
   videos under 10 minutes
-- X: hides posts that teach you nothing, posts without text, and ads
+- X: hides posts that do not fit your rule, and ads
 - Hides comments, trends, "Who to follow" and the list next to a video. You can turn that list
   back on, and then it only shows videos that fit your rule
 - The main feed ends after 24 items
@@ -20,6 +20,7 @@ Needs Chrome 137 or newer and Node 20 or newer.
 
 ```bash
 npm install
+npm run model   # 2.8 GB, once
 npm run build
 ```
 
@@ -28,8 +29,8 @@ Open `chrome://extensions`, turn on Developer mode, click "Load unpacked" and pi
 ## Check a change
 
 ```bash
-npm test        # how rules are understood
-npm run bench   # accuracy on 300 labelled videos, in real Chrome
+npm test        # how a plan is applied
+npm run bench   # accuracy on labelled rules, posts and videos, in real Chrome
 npm run live    # what it shows and hides on YouTube right now
 npm run feeds   # the feed limit, on stand-in pages
 npm run hold    # the 20-second hold
