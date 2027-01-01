@@ -7,202 +7,390 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <style>
-:root { --yellow: #f6bd16; --ink: #1e1a45; --paper: #fff; --mist: #ecebf5; --soft: #565278; color-scheme: light; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 18px/1.55 Archivo, "Helvetica Neue", Arial, sans-serif; }
-h1, h2, p, ul, ol { margin: 0; padding: 0; }
-h1, h2 { font-weight: 850; font-stretch: 118%; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
-h1 { font-size: clamp(40px, 5.6vw, 76px); }
-h2 { font-size: clamp(30px, 3.6vw, 46px); }
-h3 { margin: 0 0 12px; font-size: 21px; font-weight: 750; }
-a { color: inherit; text-underline-offset: 4px; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+:root { --ink: #111113; --soft: #5d5d64; --line: #ececef; --go: #22c55e; --spring: cubic-bezier(.34, 1.5, .5, 1); --out: cubic-bezier(.2, .8, .2, 1); color-scheme: light; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #fff; color: var(--ink); font: 400 18px/1.5 "DM Sans", "Helvetica Neue", Arial, sans-serif; letter-spacing: -.02em; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-weight: 700; letter-spacing: -.05em; line-height: .96; text-wrap: balance; }
+h1 { font-size: clamp(60px, 9vw, 134px); }
+h2 { font-size: clamp(48px, 7.2vw, 108px); }
+p { color: var(--soft); text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; letter-spacing: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+:focus-visible { outline: 3px solid #2f7bff; outline-offset: 5px; }
+.wrap { width: min(1280px, 100% - 48px); margin-inline: auto; }
+.lead { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -.03em; }
+.pill { display: inline-flex; align-items: center; justify-content: center; min-height: 58px; padding: 0 28px; border-radius: 99px; background: linear-gradient(#2c2c30, #0c0c0e); color: #fff; font-weight: 600; font-size: 19px; text-decoration: none; box-shadow: inset 0 1px 0 #ffffff40, inset 0 -2px 3px #0008, 0 1px 2px #0005, 0 10px 22px -8px #0007; transition: transform .2s var(--out); }
+.pill:hover { transform: translateY(-2px); } .pill:active { transform: scale(.97); }
 
-.top { background: var(--yellow); padding-bottom: 72px; }
-nav { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; font-weight: 600; }
-.name { font-weight: 900; font-stretch: 125%; font-size: 22px; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; padding-top: 32px; }
-.hero p { max-width: 34em; margin: 24px 0 32px; font-size: 20px; }
-.get { display: inline-block; padding: 15px 24px; background: var(--ink); color: #fff; border-radius: 6px; font-weight: 700; text-decoration: none; }
-.get:hover { background: #342e70; }
+/* Thumbnails. Slop is loud, good videos are calm. */
+.th { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 1.1em; overflow: hidden; container-type: inline-size; background: var(--b); }
+.slop::before { content: ""; position: absolute; inset: -40%; background: repeating-conic-gradient(from 0deg, #fff3 0 9deg, transparent 9deg 18deg); }
+.slop .e { position: absolute; right: 1cqw; bottom: -5cqw; font-size: 47cqw; line-height: 1; letter-spacing: 0; filter: drop-shadow(0 1cqw 0 #0005); }
+.slop .e2 { position: absolute; left: 4cqw; bottom: 3cqw; font-size: 20cqw; line-height: 1; transform: rotate(-14deg); }
+.slop b { position: absolute; left: 4cqw; top: 4cqw; max-width: 66cqw; font: 400 16.5cqw/1.04 Anton, Impact, sans-serif; letter-spacing: -.01em; color: #fff; text-transform: uppercase; transform: rotate(-4deg); -webkit-text-stroke: 2.6cqw #000; paint-order: stroke fill; }
+.slop b.y { color: #ffe600; }
+.slop.tall { aspect-ratio: 9 / 16; }
+.slop.tall .e { font-size: 88cqw; right: -6cqw; bottom: 8cqw; } .slop.tall b { font-size: 29cqw; max-width: 94cqw; -webkit-text-stroke-width: 4.4cqw; } .slop.tall .e2 { font-size: 34cqw; bottom: auto; top: 76cqw; }
+.good svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.good b { position: absolute; left: 7cqw; top: 6cqw; max-width: 80cqw; font: 600 10.5cqw/1.06 "DM Sans", sans-serif; letter-spacing: -.04em; color: var(--c); text-align: left; }
+.len { position: absolute; left: 6cqw; bottom: 6cqw; padding: 0 2.4cqw; border-radius: 2cqw; background: #000c; color: #fff; font-size: max(10px, 6cqw); line-height: 1.5; font-weight: 600; letter-spacing: 0; }
 
-.feed { background: var(--paper); border-radius: 10px; padding: 20px; }
-.rule { padding-bottom: 14px; font-size: 16px; }
-.rule b { display: block; }
-.feed li { position: relative; list-style: none; height: 50px; margin-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 0 14px; border-radius: 4px; background: var(--mist); font-size: 16px; overflow: hidden; }
-.feed li > span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
-.feed time { flex: none; color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
-.cover { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 14px; background: var(--ink); color: #fff; transition: transform .5s cubic-bezier(.7, 0, .2, 1); }
-.feed.off .cover { transform: translateX(-101%); }
-.hold { position: relative; width: 100%; min-height: 54px; margin-top: 16px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-.hold i { position: absolute; inset: 0; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
-.hold span { position: relative; font-variant-numeric: tabular-nums; }
+/* The switch */
+.switch { --h: clamp(112px, 15vw, 168px); position: relative; display: block; width: calc(var(--h) * 2.34); height: var(--h); border-radius: 999px; background: linear-gradient(#c9c9ce, #fdfdfe); padding: calc(var(--h) * .055); box-shadow: 0 1px 1px #fff, 0 -1px 2px #48485344, 0 26px 50px -18px #0006, 0 4px 10px #0002; touch-action: manipulation; }
+.track { position: absolute; inset: calc(var(--h) * .055); border-radius: inherit; overflow: hidden; background: #0d0d10; }
+.track::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 8px 16px #000a, inset 0 -2px 4px #0005, inset 0 0 0 1px #0004; background: linear-gradient(#0003, transparent 40%); }
+.reel { position: absolute; left: -10%; top: -46%; width: 170%; display: grid; gap: 7px; transform: rotate(-9deg); transition: opacity .35s, filter .35s; }
+.reel div { display: flex; gap: 7px; width: max-content; animation: run 16s linear infinite; }
+.reel div:nth-child(even) { animation-direction: reverse; animation-duration: 21s; }
+.reel .th { width: calc(var(--h) * .92); border-radius: 9px; }
+@keyframes run { to { transform: translateX(-50%); } }
+.knob { position: absolute; z-index: 1; top: calc(var(--h) * .1); left: calc(var(--h) * .1); width: calc(var(--h) * .8); height: calc(var(--h) * .8); border-radius: 50%; background: radial-gradient(circle at 50% 18%, #fff 30%, #ececf0 72%, #d4d4da); box-shadow: inset 0 2px 2px #fff, inset 0 -5px 9px #0002, 0 10px 20px #0007, 0 2px 4px #0006; display: grid; place-items: center; transition: transform .55s var(--spring), width .2s; }
+.knob svg { width: 42%; }
+.switch:active .knob { width: calc(var(--h) * .9); }
+.switch.on .knob { transform: translateX(calc(var(--h) * 1.34)); }
+.switch.on .reel { opacity: 0; filter: blur(8px) grayscale(1); }
+.switch.on .track { background: var(--go); transition: background .3s .1s; }
 
-section { padding: 96px 0; }
-.sites { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 44px; }
-.sites li { list-style: none; padding: 11px 0; border-top: 1px solid #d5d3e6; }
+#gate { position: fixed; inset: 0; z-index: 50; display: none; place-content: center; justify-items: center; gap: 44px; background: #fff; text-align: center; transition: opacity .5s, transform .7s var(--out), visibility 0s .7s; }
+.locked #gate { display: grid; }
+.locked { overflow: hidden; }
+#gate.done { opacity: 0; transform: scale(1.12); visibility: hidden; }
+#gate small { font-size: 17px; color: var(--soft); }
+#skip { position: absolute; top: 24px; right: 24px; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #f3f3f5; font-size: 16px; font-weight: 500; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 750; font-size: 25px; letter-spacing: -.06em; text-decoration: none; }
+.brand i { width: 30px; height: 18px; border-radius: 9px; background: var(--ink); position: relative; } .brand i::after { content: ""; position: absolute; right: 3px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #fff; }
+#gate .brand { position: absolute; top: 30px; left: 30px; }
 
-.limits { background: var(--ink); color: #fff; }
-.limits :focus-visible { outline-color: var(--yellow); }
-.limit { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 56px; align-items: center; margin-top: 48px; }
-.limit p { color: #cfcce6; }
-.limit h3 { margin-bottom: 4px; }
-.units { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; }
-.units i { height: 44px; background: var(--yellow); border-radius: 2px; }
+nav { position: fixed; z-index: 20; top: 16px; left: 50%; translate: -50%; width: min(1280px, 100% - 32px); height: 64px; padding: 0 12px 0 24px; display: flex; align-items: center; justify-content: space-between; border-radius: 99px; background: #ffffffc4; backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 0 0 1px #0000000a, 0 8px 30px #0000000d; font-size: 16px; }
+nav div { display: flex; align-items: center; gap: 28px; } nav div a { text-decoration: none; color: var(--soft); } nav div a:hover { color: var(--ink); }
+nav .pill { min-height: 44px; padding: 0 20px; font-size: 16px; color: #fff !important; }
 
-.results { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; }
-.results p { max-width: 32em; margin-top: 18px; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: 15px 12px 15px 0; text-align: left; border-bottom: 1px solid #d5d3e6; vertical-align: top; }
-th { font-weight: 650; }
-.note { color: var(--soft); font-size: 16px; }
+/* A browser window as an object */
+.win { position: relative; border-radius: 22px; background: #fff; padding: 0 18px 18px; box-shadow: 0 0 0 1px #0000001a, 0 0 0 7px #f4f4f6, 0 0 0 8px #00000017, 0 50px 90px -30px #0000004d, 0 20px 40px -20px #0003; }
+.bar { height: 50px; display: flex; align-items: center; gap: 7px; } .bar i { width: 12px; height: 12px; border-radius: 50%; background: #dcdce1; }
+.bar span { flex: 1; margin-left: 12px; height: 28px; border-radius: 14px; background: #f3f3f5; color: #77777f; font-size: 14px; line-height: 28px; padding: 0 14px; }
 
-.install { background: var(--mist); }
-ol { counter-reset: s; margin-top: 36px; max-width: 760px; }
-ol li { list-style: none; counter-increment: s; position: relative; padding: 0 0 28px 48px; }
-ol li::before { content: counter(s); position: absolute; left: 0; top: 0; font-weight: 850; font-size: 22px; line-height: 1.25; }
-pre { margin: 12px 0 0; padding: 16px; overflow-x: auto; background: var(--ink); color: #fff; border-radius: 6px; font: 15px/1.6 ui-monospace, Menlo, monospace; }
-footer { padding: 32px 0 48px; color: var(--soft); font-size: 16px; }
+.hero { min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 56px; align-items: center; padding: 110px 0 70px; }
+.hero .lead { margin: 30px 0 36px; max-width: 24em; }
+.hero .note { margin-top: 18px; font-size: 16px; }
+.obj { perspective: 1800px; }
+.obj .win { transform: rotateY(-15deg) rotateX(7deg) rotateZ(2.5deg); transform-style: preserve-3d; transition: transform .5s var(--out); }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cell { position: relative; display: grid; }
+.cell > * { grid-area: 1 / 1; transition: transform .55s var(--spring), opacity .3s, filter .3s; transition-delay: calc(var(--i, 0) * 90ms); }
+.cell > .good { opacity: 0; transform: translateY(30%) scale(.9); }
+.clean .cell > .slop { opacity: 0; transform: scale(.3) rotate(-16deg); filter: blur(5px); transition-timing-function: cubic-bezier(.5, 0, .9, .4); }
+.clean .cell > .good { opacity: 1; transform: none; transition-delay: calc(var(--i, 0) * 90ms + 260ms); }
+.float { position: absolute; border-radius: 99px; background: #fff; box-shadow: 0 0 0 1px #0000000d, 0 18px 40px -10px #00000040, 0 4px 10px #00000014; transform: translateZ(70px); }
+.says { left: -34px; top: 78px; padding: 15px 24px; font-size: 18px; font-weight: 600; letter-spacing: -.035em; }
+.says span { display: block; font-size: 14px; font-weight: 400; color: var(--soft); letter-spacing: -.01em; }
+.toggle { right: 26px; bottom: -30px; display: flex; align-items: center; gap: 16px; padding: 12px 14px 12px 24px; font-weight: 600; font-size: 19px; }
+.toggle i { position: relative; width: 62px; height: 36px; border-radius: 99px; background: #d6d6db; box-shadow: inset 0 2px 4px #0003; transition: background .25s; } .toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px #0005; transition: transform .35s var(--spring); }
+.toggle[aria-checked=true] i { background: var(--go); } .toggle[aria-checked=true] i::after { transform: translateX(26px); }
+
+/* Pinned: one thing crossed out at a time */
+#removes { height: 620vh; }
+.pin { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: clip; }
+.pin .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; }
+.words { display: grid; text-align: center; }
+.word { grid-area: 1 / 1; opacity: 0; transform: translateY(36px); transition: opacity .3s, transform .6s var(--out); }
+.word.now { opacity: 1; transform: none; } .word.past { transform: translateY(-36px); }
+.word em { font-style: normal; font-size: clamp(22px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.045em; }
+.word strong { position: relative; display: block; width: fit-content; margin: 8px auto 26px; font-size: clamp(58px, 8.6vw, 128px); line-height: 1.04; letter-spacing: -.052em; white-space: nowrap; }
+.word strong::after { content: ""; position: absolute; left: -4%; right: -4%; top: 54%; height: .115em; border-radius: 1em; background: var(--s, transparent); transform: rotate(-5deg) scaleX(var(--p, 0)); transform-origin: left; }
+.dots { display: flex; justify-content: center; gap: 10px; margin-top: 34px; } .dots i { width: 9px; height: 9px; border-radius: 9px; background: #d9d9de; transition: width .35s var(--out), background .35s; } .dots i.now { width: 34px; background: var(--ink); }
+.scenes { perspective: 1800px; } .scenes .win { transform: rotateY(13deg) rotateX(5deg) rotateZ(-2.5deg); }
+.stage { position: relative; aspect-ratio: 1 / .86; overflow: hidden; border-radius: 12px; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; } .scene.now { opacity: 1; }
+.scene * { transition-timing-function: cubic-bezier(.5, 0, .3, 1); }
+.shorts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.shorts .th { transition: transform .7s, opacity .5s; transition-delay: calc(var(--i) * 70ms); border-radius: 12px; } .gone .shorts .th { transform: translateY(130%) rotate(calc((var(--i) - 1.5) * 16deg)); opacity: 0; }
+.under { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; transition: transform .7s .35s; }
+.gone .under { transform: translateY(calc(-100cqw * .405 - 14px)); } .stage { container-type: inline-size; }
+.scene .cells { gap: 12px; }
+.watch { display: flex; gap: 12px; height: 100%; } .player { flex: 1; min-width: 0; } .side { width: 31%; display: grid; gap: 10px; align-content: start; transition: transform .7s, margin .7s .1s, opacity .6s; } .gone .side { transform: translateX(120%) rotate(8deg); margin-right: calc(-31% - 12px); opacity: 0; }
+.title { height: 16px; margin-top: 14px; width: 78%; border-radius: 8px; background: #e6e6ea; } .title + .title { width: 46%; height: 12px; margin-top: 9px; background: #f0f0f3; }
+.post { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .55s, opacity .35s, transform .5s; transition-delay: calc(var(--i) * 60ms); } .post > div { overflow: hidden; }
+.post p { display: grid; grid-template-columns: 38px 1fr; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: clamp(14px, 1.2vw, 17px); line-height: 1.38; letter-spacing: -.02em; } .post p::before { content: ""; width: 38px; height: 38px; border-radius: 50%; background: var(--b); }
+.gone .post.bad { grid-template-rows: 0fr; opacity: 0; transform: translateX(-40px); }
+
+/* Your own words */
+#rule { padding: 150px 0 130px; text-align: center; }
+#rule .lead { margin: 26px auto 44px; max-width: 30em; }
+.typed { width: fit-content; max-width: 100%; min-height: 76px; margin: 0 auto; padding: 20px 34px; border-radius: 38px; background: #fff; font-size: clamp(21px, 2.3vw, 30px); font-weight: 600; line-height: 1.2; letter-spacing: -.045em; box-shadow: 0 0 0 1px #0000000f, 0 24px 50px -18px #0000003d, 0 4px 12px #0000000f; }
+.typed::after { content: ""; display: inline-block; width: 3px; height: 1em; margin-left: 4px; vertical-align: -.14em; background: #2f7bff; animation: blink 1s steps(2) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 30px 0 54px; } .picks button { min-height: 46px; padding: 0 22px; border-radius: 99px; background: #f3f3f5; font-weight: 500; } .picks button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.tile { border-radius: 18px; background: #f6f6f8; } .tile .th { border-radius: 18px; transition: transform .5s var(--spring), opacity .3s; } .tile.out .th { transform: scale(.55) rotate(-9deg); opacity: 0; transition-timing-function: cubic-bezier(.5, 0, .9, .4); }
+
+#limits { padding: 130px 0 150px; }
+.fill { max-width: 15em; margin: 0 auto; text-align: center; font-size: clamp(38px, 5.9vw, 86px); font-weight: 600; line-height: 1.1; letter-spacing: -.048em; color: var(--ink); } .fill span { opacity: .14; transition: opacity .25s; } .fill span.lit { opacity: 1; }
+
+/* Hold to quit */
+#quit { position: relative; min-height: 112svh; display: grid; place-content: center; justify-items: center; text-align: center; overflow: clip; padding: 110px 20px; background: #f6f6f8; isolation: isolate; }
+#quit h2, #quit .lead { position: relative; z-index: 2; } #quit .lead { margin: 22px 0 52px; max-width: 27em; }
+/* A clearing, so the slop never covers the words. */
+#quit h2, #quit .lead { background: #f6f6f8; border-radius: 30px; box-shadow: 0 0 26px 20px #f6f6f8; }
+.pile { position: absolute; inset: 0; z-index: 0; } .pile .th { position: absolute; width: clamp(130px, 19vw, 270px); left: var(--x); top: var(--y); margin: -5vw 0 0 -9vw; border-radius: 14px; box-shadow: 0 14px 30px -10px #0006; opacity: 0; transform: translateY(-60px) rotate(var(--r)) scale(.5); transition: transform .5s var(--spring), opacity .2s; }
+.pile .th.in { opacity: 1; transform: rotate(var(--r)); }
+.pile:not(.held) .th { transition: transform .7s cubic-bezier(.5, 0, .9, .5), opacity .5s .2s; transform: translateY(70vh) rotate(calc(var(--r) * 4)); }
+#hold { position: relative; z-index: 2; width: clamp(210px, 23vw, 290px); aspect-ratio: 1; border-radius: 50%; background: linear-gradient(#cfcfd5, #fff); box-shadow: 0 40px 70px -24px #0007, 0 6px 14px #0002, 0 0 0 1px #0000000d; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#hold svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; } #hold circle { fill: none; stroke: #0000000f; stroke-width: 5; } #hold circle + circle { stroke: #ff3b30; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); opacity: min(1, var(--p, 0) * 100); }
+#hold > span { position: absolute; inset: 12%; border-radius: 50%; display: grid; place-content: center; background: radial-gradient(circle at 50% 14%, #ff7a6e, #f5352b 55%, #c81a12); color: #fff; font-size: clamp(24px, 2.4vw, 32px); font-weight: 700; line-height: 1.05; letter-spacing: -.05em; font-variant-numeric: tabular-nums; box-shadow: inset 0 3px 3px #fff8, inset 0 -10px 20px #7a0a05a8, 0 14px 24px -4px #7a0a0599; transition: transform .15s, box-shadow .15s; }
+#hold.down > span { transform: translateY(5px) scale(.965); box-shadow: inset 0 6px 16px #7a0a05cc, inset 0 -3px 8px #7a0a0577, 0 3px 6px #7a0a0566; }
+#hold.off > span { background: radial-gradient(circle at 50% 14%, #63e893, #22c55e 55%, #12893d); box-shadow: inset 0 3px 3px #fff8, inset 0 -10px 20px #0a5a26a8, 0 14px 24px -4px #0a5a2699; }
+
+#install { padding: 150px 0 120px; } #install h2 { text-align: center; }
+.steps { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-top: 70px; list-style: none; } .steps h3 { font-size: 25px; font-weight: 650; letter-spacing: -.05em; margin-bottom: 10px; }
+.code { position: relative; margin-top: 18px; } pre { padding: 20px; border-radius: 16px; background: var(--ink); color: #fff; font: 15px/1.7 ui-monospace, Menlo, monospace; letter-spacing: 0; overflow-x: auto; } .code button { position: absolute; right: 10px; bottom: 10px; min-height: 40px; padding: 0 16px; border-radius: 99px; background: #fff; font-size: 15px; font-weight: 600; }
+.facts { margin: 80px auto 0; max-width: 44em; text-align: center; }
+footer { border-top: 1px solid var(--line); padding: 34px 0 46px; font-size: 15px; } footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 40px; } footer p { max-width: 42em; }
 
 @media (max-width: 860px) {
-  .hero, .sites, .limit, .results { grid-template-columns: minmax(0, 1fr); }
-  .hero { gap: 40px; padding-top: 12px; }
-  section { padding: 68px 0; }
-  .top { padding-bottom: 48px; }
-  .units { gap: 2px; }
+  .wrap { width: calc(100% - 40px); }
+  nav div a:not(.pill) { display: none; } nav { padding-left: 20px; }
+  .hero { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 44px; padding-top: 120px; } .hero .lead { margin-inline: auto; }
+  .obj .win { transform: rotateX(6deg) rotateZ(-2deg); padding: 0 12px 12px; } .says { left: -6px; top: 62px; padding: 11px 18px; font-size: 16px; text-align: left; } .toggle { right: 50%; translate: 50%; white-space: nowrap; }
+  .pin .wrap { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 70px; } .words { order: -1; } .word strong { margin-bottom: 12px; } .dots { margin-top: 18px; } .scenes .win { width: min(100%, 48svh); margin: auto; transform: rotateZ(-2deg); padding: 0 12px 12px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 12px; } #rule, #limits, #install { padding-block: 90px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  #gate { gap: 34px; }
 }
-@media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 </style>
+<script>document.documentElement.classList.add('locked');</script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <nav><span class="name">BlockIt</span><a href="https://github.com/Juliusolsson05/BlockIt">GitHub</a></nav>
-    <div class="hero">
-      <div>
-        <h1>Keep the good stuff.<br>Block the slop.</h1>
-        <p>BlockIt is a Chrome extension for YouTube and X. You write what you want to see. A small AI model on your own computer hides everything else.</p>
-        <a class="get" href="#install">Install BlockIt</a>
-      </div>
-      <div class="feed" id="feed">
-        <div class="rule"><b>Your rule</b>No slop, only content relevant for business</div>
-        <ul id="list"></ul>
-        <button class="hold" id="hold" type="button"><i></i><span>Hold 20 seconds to turn off</span></button>
-      </div>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Block the slop">
+  <span class="brand"><i></i>BlockIt</span>
+  <button id="skip" type="button">Skip intro</button>
+  <h2>Block<br>the slop</h2>
+  <button class="switch" id="flip" type="button" role="switch" aria-checked="false" aria-label="Block the slop">
+    <span class="track"><span class="reel" id="reel"></span></span>
+    <span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6.2 6.2 11.6 11.6"/></svg></span>
+  </button>
+  <small>Flip the switch</small>
+</div>
+
+<div id="page">
+<nav aria-label="Main"><a class="brand" href="#top"><i></i>BlockIt</a><div><a href="#removes">What it removes</a><a href="#rule">Your rule</a><a href="https://github.com/Juliusolsson05/BlockIt">GitHub</a><a class="pill" href="#install">Install</a></div></nav>
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Only the good stuff.</h1>
+      <p class="lead">BlockIt hides the junk on YouTube and X. You say what stays, in your own words.</p>
+      <a class="pill" href="#install">Install for Chrome</a>
+      <p class="note">Free. The AI runs on your own computer.</p>
     </div>
+    <div class="obj"><div class="win" id="heroWin">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>youtube.com</span></div>
+      <div class="cells" id="heroCells" aria-hidden="true"></div>
+      <div class="float says"><span>Your rule</span>Only business. No slop.</div>
+      <button class="float toggle" id="heroToggle" type="button" role="switch" aria-checked="false">Block slop<i></i></button>
+    </div></div>
   </div>
-</header>
-<main>
-  <section>
-    <div class="wrap">
-      <h2>What disappears</h2>
-      <div class="sites">
-        <div><h3>On YouTube</h3><ul>
-          <li>Videos that do not fit your rule, judged by title and thumbnail</li>
-          <li>All Shorts</li>
-          <li>Videos under 10 minutes</li>
-          <li>Suggestions beside and after a video</li>
-          <li>Comments, mixes, Explore and Gaming</li>
-        </ul></div>
-        <div><h3>On X</h3><ul>
-          <li>Posts that teach you nothing: bait, memes, outrage, giveaways</li>
-          <li>Posts with no text</li>
-          <li>Ads</li>
-          <li>Trends and Explore</li>
-          <li>Who to follow</li>
-        </ul></div>
-      </div>
-    </div>
+
+  <section id="removes" aria-label="What BlockIt removes"><div class="pin"><div class="wrap">
+    <div class="scenes" aria-hidden="true"><div class="win">
+      <div class="bar"><i></i><i></i><i></i><span id="address">youtube.com</span></div>
+      <div class="stage" id="stage"></div>
+    </div></div>
+    <div><div class="words" id="words">
+      <div class="word" style="--s:#ff2d2d"><em>BlockIt removes</em><strong>Shorts</strong><p class="lead">Every shelf, tab and link.</p></div>
+      <div class="word" style="--s:#ff9500"><em>BlockIt removes</em><strong>Clickbait</strong><p class="lead">It reads the title and looks at the thumbnail.</p></div>
+      <div class="word" style="--s:#2f7bff"><em>BlockIt removes</em><strong>Side feeds</strong><p class="lead">Just the video you came for.</p></div>
+      <div class="word" style="--s:#16b364"><em>BlockIt removes</em><strong>Bait posts</strong><p class="lead">On X, only posts that teach you something stay.</p></div>
+      <div class="word"><em>BlockIt removes</em><strong>And more</strong><p class="lead">Comments, mixes, trends, ads on X and videos under 10 minutes.</p></div>
+    </div><div class="dots" id="dots" aria-hidden="true"></div></div>
+  </div></div></section>
+
+  <section id="rule"><div class="wrap">
+    <h2>Just tell it.</h2>
+    <p class="lead">No lists of channels or keywords. Write what you want to see and the rest goes away.</p>
+    <div class="typed" id="typed" aria-live="polite">Only business. No slop.</div>
+    <div class="picks" id="picks"></div>
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+  </div></section>
+
+  <section id="limits"><div class="wrap"><p class="fill" id="fill">The feed ends after 24 items. Leaving a video takes 10 seconds. Long enough to ask if you really want to.</p></div></section>
+
+  <section id="quit">
+    <div class="pile" id="pile" aria-hidden="true"></div>
+    <h2 id="quitTitle">Quitting is hard.</h2>
+    <p class="lead" id="quitText">To turn BlockIt off, you hold a button for 20 whole seconds. Try it.</p>
+    <button id="hold" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="45" pathLength="100"/></svg><span id="holdLabel">Hold to<br>turn off</span></button>
   </section>
-  <section class="limits">
-    <div class="wrap">
-      <h2>Made to be hard to cheat</h2>
-      <div class="limit"><div><h3>The feed ends after 24 items</h3><p>Enough to find one good thing. Then there is nothing left to scroll.</p></div><div class="units" data-n="24" aria-hidden="true"></div></div>
-      <div class="limit"><div><h3>Leaving a video takes 10 seconds</h3><p>A countdown runs before the page changes. You can change your mind and keep watching.</p></div><div class="units" data-n="10" aria-hidden="true"></div></div>
-      <div class="limit"><div><h3>Turning it off takes 20 seconds</h3><p>You have to hold the button the whole time. Let go early and it starts over.</p></div><div class="units" data-n="20" aria-hidden="true"></div></div>
-    </div>
-  </section>
-  <section>
-    <div class="wrap results">
-      <div><h2>How often it is right</h2><p>Tested on videos and posts it had not seen before. It is better at YouTube than at X, where some slop still gets through.</p></div>
-      <div>
-        <table>
-          <thead><tr><th scope="col">Site</th><th scope="col">Good ones kept</th><th scope="col">Slop hidden</th></tr></thead>
-          <tbody><tr><th scope="row">YouTube</th><td>38 of 40</td><td>49 of 49</td></tr><tr><th scope="row">X</th><td>4 of 5</td><td>36 of 44</td></tr></tbody>
-        </table>
-        <p class="note">Small tests, labelled by the AI that helped build BlockIt. The X posts come from a public collection of older posts and have since been used to train the filter.</p>
-      </div>
-    </div>
-  </section>
-  <section class="install" id="install">
-    <div class="wrap">
-      <h2>Install it</h2>
-      <ol>
-        <li>Download and build it. You need Node 20 or newer.
-<pre tabindex="0">git clone https://github.com/Juliusolsson05/BlockIt.git
+
+  <section id="install"><div class="wrap">
+    <h2>Get your feed back.</h2>
+    <ol class="steps">
+      <li><h3>Build it</h3><p>You need Node 20 or newer.</p><div class="code"><pre tabindex="0" id="cmd">git clone https://github.com/Juliusolsson05/BlockIt.git
 cd BlockIt
 npm install
-npm run build</pre></li>
-        <li>Open <b>chrome://extensions</b> and turn on Developer mode.</li>
-        <li>Click “Load unpacked” and pick the <b>extension</b> folder.</li>
-      </ol>
-      <p>It takes about 70 MB and needs Chrome 137 or newer. The AI runs on your graphics card, so nothing you read or watch is sent to an AI service.</p>
-    </div>
-  </section>
+npm run build</pre><button type="button" id="copy">Copy</button></div></li>
+      <li><h3>Open your extensions</h3><p>Go to chrome://extensions and turn on Developer mode. You need Chrome 137 or newer.</p></li>
+      <li><h3>Load it</h3><p>Click “Load unpacked” and pick the folder called extension. It takes about 70 MB.</p></li>
+    </ol>
+    <p class="facts">In small tests on things it had never seen, it hid 49 of 49 bad videos and kept 38 of 40 good ones. X is harder: it hid 36 of 44 bad posts and kept 4 of 5 good ones.</p>
+  </div></section>
 </main>
-<footer><div class="wrap">BlockIt uses MobileCLIP-S0 by Apple, for non-commercial research use only. It is not made or endorsed by Apple, YouTube or X.</div></footer>
-<script>
-const ITEMS = [
-  ['I ate only gas station food for 7 days', '18:20', 'Not about business'],
-  ['How we priced our first product', '24:51'],
-  ['Wait for the end 😳', '0:31', 'Short'],
-  ['You will not believe what they said', '12:06', 'Not about business'],
-  ['One quick sales tip', '4:10', 'Under 10 minutes'],
-  ['Why most small shops run out of cash', '31:07'],
-  ['Ranking every energy drink', '22:45', 'Not about business'],
-];
-const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls || '' });
-for (const [title, length, why] of ITEMS) {
-  const li = el('li', '');
-  li.append(el('span', title), el('time', length));
-  if (why) li.append(el('div', 'Blocked: ' + why.toLowerCase(), 'cover'));
-  document.getElementById('list').append(li);
-}
-for (const row of document.querySelectorAll('.units')) for (let i = 0; i < row.dataset.n; i++) row.append(el('i', ''));
+<footer><div class="wrap"><span class="brand"><i></i>BlockIt</span><p>Uses MobileCLIP-S0 by Apple, for non-commercial research use only. Not made or endorsed by Apple, YouTube or X. The videos and posts on this page are made up.</p></div></footer>
+</div>
 
-const HOLD = 20000, feed = document.getElementById('feed'), button = document.getElementById('hold');
-const [bar, label] = button.children;
-let frame = 0, off = false;
-function rest() {
-  cancelAnimationFrame(frame); frame = 0;
-  bar.style.transform = 'scaleX(0)';
-  label.textContent = off ? 'Turn on' : 'Hold 20 seconds to turn off';
+<script>
+const $ = (id) => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// text, big emoji, small emoji, background
+const SLOP = [
+  ['$1 vs $1,000,000', '😱', '💰', 'radial-gradient(#ffd000,#ff5a00)', 'y'], ['Gone wrong', '😭', '🔥', 'radial-gradient(#ff4d6d,#8b0032)'],
+  ['24 hours in a box', '🥵', '📦', 'radial-gradient(#38d5ff,#0049c7)', 'y'], ['He said what?!', '🤯', '👉', 'radial-gradient(#b15cff,#3d0a91)'],
+  ['Do not click', '😳', '🚨', 'radial-gradient(#ff5b3a,#b00000)', 'y'], ['I ate them all', '🤢', '🍔', 'radial-gradient(#b6f23a,#13883b)'],
+  ['She quit', '💔', '😭', 'radial-gradient(#ff8ad4,#c2127d)', 'y'], ['World’s biggest', '🤑', '🍕', 'radial-gradient(#ffe24a,#f08a00)'],
+];
+const ART = {
+  line: '<path d="M7 76 34 62 52 68 78 44 104 50 150 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="20" r="4.5" fill="currentColor"/>',
+  bars: '<path d="M88 78V62M104 78V52M120 78V58M136 78V38M152 78V26" stroke="currentColor" stroke-width="10"/>',
+  rings: '<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="128" cy="60" r="10"/><circle cx="128" cy="60" r="22"/><circle cx="128" cy="60" r="34"/><circle cx="128" cy="60" r="46"/></g>',
+  code: '<path d="M78 40h46M90 52h58M90 64h34M78 76h22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  tree: '<g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M126 34v14M126 48H98v14M126 48h28v14"/></g><g fill="currentColor"><circle cx="126" cy="31" r="7"/><circle cx="98" cy="68" r="7"/><circle cx="154" cy="68" r="7"/></g>',
+  pot: '<path d="M90 50h60v18a14 14 0 0 1-14 14h-32a14 14 0 0 1-14-14zM82 54h8M150 54h8M104 42q-5-6 0-12t0-12M120 42q-5-6 0-12t0-12M136 42q-5-6 0-12t0-12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  loaf: '<path d="M84 78V56a14 14 0 0 1 10-22h46a14 14 0 0 1 10 22v22zM104 48l8 12M120 46l8 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const GOOD = {
+  price: ['Pricing your first product', '24:51', 'line', '#dff0e5', '#0f5132'], cash: ['Why shops run out of cash', '31:07', 'bars', '#16233b', '#dbe7ff'],
+  sell: ['The first 100 customers', '42:18', 'rings', '#ece6fb', '#3f2a86'], hire: ['Hiring your first person', '19:40', 'tree', '#fde9dc', '#8a3a12'],
+  lease: ['Should you rent or buy?', '22:36', 'bars', '#fff3c9', '#6b4b00'], books: ['Read a balance sheet', '37:15', 'line', '#14342b', '#b9f5d8'],
+  code: ['Write less code', '28:12', 'code', '#101418', '#8ff0b4'], sys: ['How databases work', '55:30', 'tree', '#dcecfb', '#12497d'],
+  stew: ['One pot, five dinners', '16:24', 'pot', '#fbe3df', '#94281b'], bread: ['Bread, step by step', '33:02', 'loaf', '#f7ecd2', '#7a4d0b'],
+};
+const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
+const slop = (n, tall) => { const [text, big, small, bg, tone] = SLOP[n % SLOP.length]; return el(`<span class="th slop ${tall ? 'tall' : ''}" style="--b:${bg}"><span class="e2">${small}</span><span class="e">${big}</span><b class="${tone || ''}">${text}</b></span>`); };
+const good = (key) => { const [text, length, art, bg, color] = GOOD[key]; return el(`<span class="th good" style="--b:${bg};--c:${color};color:${color}"><svg viewBox="0 0 160 90"><g transform="translate(54 30) scale(.63)">${ART[art]}</g></svg><b>${text}</b><span class="len">${length}</span></span>`); };
+const cell = (i, s, g) => { const c = el(`<div class="cell" style="--i:${i}"></div>`); c.append(good(g)); if (s !== null) c.append(slop(s)); else c.firstChild.style.cssText += ';opacity:1;transform:none'; return c; };
+
+// Opening
+for (let r = 0; r < 4; r++) { const row = document.createElement('div'); for (let i = 0; i < 12; i++) row.append(slop((i % 6) + r * 3)); $('reel').append(row); }
+const gate = $('gate');
+$('page').inert = true;
+const clean = (on) => { $('heroWin').classList.toggle('clean', on); $('heroToggle').setAttribute('aria-checked', on); };
+function open() {
+  if (gate.classList.contains('done')) return;
+  gate.classList.add('done');
+  document.documentElement.style.overflow = 'visible';
+  $('page').inert = false;
+  $('heroToggle').focus({ preventScroll: true }); $('heroToggle').blur();
+  setTimeout(() => document.documentElement.classList.remove('locked'), 800);
+  setTimeout(() => clean(true), 1100);
 }
-function set(next) { off = next; feed.classList.toggle('off', off); rest(); }
-let justTurnedOff = false;
+$('flip').addEventListener('click', () => { $('flip').classList.add('on'); $('flip').setAttribute('aria-checked', 'true'); setTimeout(open, calm ? 0 : 750); });
+$('skip').addEventListener('click', open);
+addEventListener('keydown', (e) => { if (e.key === 'Escape') open(); });
+
+// Hero
+[[0, 'price'], [null, 'cash'], [3, 'sell'], [2, 'hire'], [4, 'lease'], [1, 'books']].forEach(([s, g], i) => $('heroCells').append(cell(i, s, g)));
+$('heroToggle').addEventListener('click', () => clean(!$('heroWin').classList.contains('clean')));
+if (!calm && matchMedia('(hover: hover) and (min-width: 861px)').matches) addEventListener('pointermove', (e) => {
+  if (scrollY > innerHeight) return;
+  const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+  $('heroWin').style.transform = `rotateY(${-15 + x * 9}deg) rotateX(${7 - y * 7}deg) rotateZ(2.5deg)`;
+}, { passive: true });
+
+// Crossed out while you scroll
+const scenes = [
+  () => { const s = el('<div class="scene"><div class="shorts"></div><div class="under"></div></div>'); for (let i = 0; i < 4; i++) { const t = slop([1, 3, 0, 6][i], true); t.style.setProperty('--i', i); s.firstChild.append(t); } for (const g of ['price', 'cash', 'sell', 'hire', 'lease', 'books']) s.lastChild.append(good(g)); return s; },
+  () => { const s = el('<div class="scene"><div class="cells"></div></div>'); [[4, 'sell'], [null, 'price'], [5, 'cash'], [7, 'hire'], [null, 'sys'], [2, 'code']].forEach(([a, g], i) => s.firstChild.append(cell(i, a, g))); return s; },
+  () => { const s = el('<div class="scene"><div class="watch"><div class="player"><div class="title"></div><div class="title"></div></div><div class="side"></div></div></div>'); s.querySelector('.player').prepend(good('cash')); for (const n of [0, 1, 2, 3, 5]) s.querySelector('.side').append(slop(n)); return s; },
+  () => { const s = el('<div class="scene"></div>'); [[1, 'Comment “AI” and I will send you my guide to $10k a month 🚀', '#ffb02e'], [0, 'Most founders price too low because they start from cost. Start from what the result is worth to the customer.', '#1f5d4c'], [1, 'RIP designers. It is over. 🤯🔥', '#ff4d6d'], [0, 'We asked 40 customers why they left. Price was not the top reason. The person who bought it had changed jobs.', '#2b4a8b'], [1, 'Agree or disagree? 👇', '#a14dff'], [0, 'Shipping got cheap because boxes became one size, not because ships got bigger.', '#8a5a1c']].forEach(([bad, text, color], i) => { const p = el(`<div class="post ${bad ? 'bad' : ''}" style="--i:${i};--b:${color}"><div><p></p></div></div>`); p.querySelector('p').textContent = text; s.append(p); }); return s; },
+  () => { const s = el('<div class="scene"><div class="cells"></div></div>'); ['price', 'cash', 'sell', 'hire', 'code', 'sys'].forEach((g, i) => s.firstChild.append(cell(i, null, g))); return s; },
+].map((make) => { const s = make(); $('stage').append(s); return s; });
+const words = [...$('words').children];
+words.forEach(() => $('dots').append(document.createElement('i')));
+
+const fill = $('fill');
+fill.replaceChildren(...fill.textContent.split(' ').flatMap((w) => [Object.assign(document.createElement('span'), { textContent: w }), ' ']));
+const lit = [...fill.children];
+
+const clamp = (n) => Math.max(0, Math.min(1, n));
+let queued = false;
+function onScroll() {
+  queued = false;
+  const box = $('removes').getBoundingClientRect();
+  const at = clamp(-box.top / (box.height - innerHeight)) * words.length;
+  const step = Math.min(words.length - 1, Math.floor(at));
+  words.forEach((w, i) => {
+    const p = i < step ? 1 : i > step ? 0 : clamp((at - i - .28) / .27);
+    w.classList.toggle('now', i === step); w.classList.toggle('past', i < step); w.style.setProperty('--p', p);
+    scenes[i].classList.toggle('now', i === step);
+    scenes[i].classList.toggle('gone', p >= .9); scenes[i].classList.toggle('clean', p >= .9);
+    $('dots').children[i].classList.toggle('now', i === step);
+  });
+  $('address').textContent = step === 3 ? 'x.com' : 'youtube.com';
+  const f = fill.getBoundingClientRect();
+  const done = clamp((innerHeight * .82 - f.top) / (f.height + innerHeight * .28));
+  lit.forEach((s, i) => s.classList.toggle('lit', done * lit.length > i));
+}
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll); onScroll();
+
+// Your own words: a preview with fixed answers, not the real model
+const TILES = [['price', 'b'], [0], ['code', 'c'], ['stew', 'f'], [3], ['cash', 'b'], ['bread', 'f'], ['sys', 'c']];
+TILES.forEach(([x]) => { const t = el('<div class="tile"></div>'); t.append(typeof x === 'number' ? slop(x) : good(x)); $('tiles').append(t); });
+const RULES = [['Business', 'Only business. No slop.', 'b'], ['Programming', 'Just programming, please.', 'c'], ['Cooking', 'Only cooking I can learn from.', 'f'], ['Anything but slop', 'Anything, but no slop.', 'bcf']];
+let typing;
+function pick(n) {
+  const [, text, keep] = RULES[n];
+  [...$('picks').children].forEach((b, i) => b.setAttribute('aria-pressed', i === n));
+  const sort = () => TILES.forEach(([, kind], i) => $('tiles').children[i].classList.toggle('out', !kind || !keep.includes(kind)));
+  clearInterval(typing);
+  if (calm) { $('typed').textContent = text; return sort(); }
+  let i = 0; typing = setInterval(() => { $('typed').textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(typing); sort(); } }, 26);
+}
+RULES.forEach(([name], n) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name }); b.onclick = () => pick(n); $('picks').append(b); });
+$('picks').children[0].setAttribute('aria-pressed', 'true');
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); pick(0); } }, { threshold: .4 }).observe($('tiles'));
+
+// Hold to quit. The slop comes back while you hold.
+const SPOTS = [[6, 10], [94, 88], [92, 12], [8, 90], [4, 50], [97, 50], [27, 4], [72, 97], [73, 5], [27, 97], [16, 30], [85, 70], [85, 31], [15, 71], [50, 1], [50, 99], [24, 52], [77, 52], [38, 12], [62, 90], [62, 12], [38, 91], [30, 32], [70, 72], [70, 33], [30, 74]];
+SPOTS.forEach(([x, y], i) => { const t = slop(i * 3); t.style.cssText += `;--x:${x}%;--y:${y}%;--r:${((i * 37) % 31) - 15}deg`; $('pile').append(t); });
+const HOLD = 20000, hold = $('hold'), pile = $('pile');
+let frame = 0, off = false, ended = false;
+function show(p) { hold.style.setProperty('--p', p); pile.classList.toggle('held', p > 0); [...pile.children].forEach((t, i) => t.classList.toggle('in', p * (SPOTS.length + 1) > i + .6)); }
+function state(next) {
+  off = next; cancelAnimationFrame(frame); frame = 0;
+  hold.classList.toggle('off', off); hold.classList.remove('down');
+  $('quitTitle').textContent = off ? 'Slop is back.' : 'Quitting is hard.';
+  $('quitText').textContent = off ? 'Twenty seconds well spent?' : 'To turn BlockIt off, you hold a button for 20 whole seconds. Try it.';
+  $('holdLabel').innerHTML = off ? 'Turn it<br>back on' : 'Hold to<br>turn off';
+  show(off ? 1 : 0);
+}
 function press() {
   if (off || frame) return;
-  const start = performance.now();
+  const start = performance.now(); hold.classList.add('down');
   const tick = () => {
     const t = performance.now() - start;
-    if (t >= HOLD) { justTurnedOff = true; return set(true); }
-    bar.style.transform = `scaleX(${t / HOLD})`;
-    label.textContent = `Keep holding: ${Math.ceil((HOLD - t) / 1000)}`;
+    if (t >= HOLD) { ended = true; return state(true); }
+    show(Math.max(.001, t / HOLD)); $('holdLabel').textContent = Math.ceil((HOLD - t) / 1000);
     frame = requestAnimationFrame(tick);
   };
   tick();
 }
-// The release that ends the hold is also a click, and must not turn it straight on again.
-function release() { if (frame) rest(); setTimeout(() => { justTurnedOff = false; }); }
-button.addEventListener('pointerdown', (e) => { if (e.button === 0) { button.setPointerCapture(e.pointerId); press(); } });
-for (const type of ['pointerup', 'pointercancel', 'blur']) button.addEventListener(type, release);
-button.addEventListener('keydown', (e) => { if (!off && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); press(); } else if (justTurnedOff) e.preventDefault(); });
-button.addEventListener('keyup', (e) => { if (justTurnedOff) e.preventDefault(); release(); });
-button.addEventListener('click', () => { if (off && !justTurnedOff) set(false); });
-button.addEventListener('contextmenu', (e) => e.preventDefault());
+// The release that ends a full hold is also a click, and must not turn it straight on again.
+function release() { if (frame) state(false); setTimeout(() => { ended = false; }); }
+hold.addEventListener('pointerdown', (e) => { if (e.button === 0) { hold.setPointerCapture(e.pointerId); press(); } });
+for (const type of ['pointerup', 'pointercancel', 'blur']) hold.addEventListener(type, release);
+hold.addEventListener('keydown', (e) => { if (e.key !== ' ' && e.key !== 'Enter') return; if (!off) { e.preventDefault(); press(); } else if (ended) e.preventDefault(); });
+hold.addEventListener('keyup', (e) => { if (ended) e.preventDefault(); release(); });
+hold.addEventListener('click', () => { if (off && !ended) state(false); });
+hold.addEventListener('contextmenu', (e) => e.preventDefault());
+
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('cmd').textContent); $('copy').textContent = 'Copied'; }
+  catch { getSelection().selectAllChildren($('cmd')); $('copy').textContent = 'Press ⌘C'; }
+  setTimeout(() => { $('copy').textContent = 'Copy'; }, 1800);
+});
 </script>
 </body>
 </html>
