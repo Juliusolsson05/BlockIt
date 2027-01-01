@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseRule, splitQuality } from '../src/rule.js';
+import { keepsMost, parseRule, splitQuality } from '../src/rule.js';
 
 // Getting show and hide the wrong way round would hide exactly what the user asked for.
 for (const [rule, show, hide] of [
@@ -14,9 +14,29 @@ for (const [rule, show, hide] of [
 ]) test(rule, () => assert.deepEqual(parseRule(rule), { show, hide }));
 
 test('quality words are not mistaken for topics on X', () => {
-  assert.deepEqual(splitQuality(parseRule('Only interesting posts that share knowledge. No slop')), { quality: true, show: [], hide: [] });
+  assert.deepEqual(splitQuality(parseRule('Only interesting posts that share knowledge. No slop')), { quality: true, avoid: ['bait', 'dopamine'], show: [], hide: [] });
   // A topic next to a quality word must survive it, and "does not" is not a topic.
-  assert.deepEqual(splitQuality(parseRule('Only really good business insights no junk or stuff that does not teach me anything')), { quality: true, show: ['business'], hide: [] });
-  assert.deepEqual(splitQuality(parseRule('only machine learning')), { quality: false, show: ['machine learning'], hide: [] });
-  assert.deepEqual(splitQuality(parseRule('Only startups and economics, no politics')), { quality: false, show: ['startups', 'economics'], hide: ['politics'] });
+  assert.deepEqual(splitQuality(parseRule('Only really good business insights no junk or stuff that does not teach me anything')), { quality: true, avoid: ['bait', 'dopamine'], show: ['business'], hide: [] });
+  assert.deepEqual(splitQuality(parseRule('only machine learning')), { quality: false, avoid: [], show: ['machine learning'], hide: [] });
+  assert.deepEqual(splitQuality(parseRule('Only startups and economics, no politics')), { quality: false, avoid: [], show: ['startups', 'economics'], hide: ['politics'] });
+});
+
+// Reading "most" as a topic once hid every post. Any of these must leave ordinary posts alone.
+for (const [rule, avoid, hide = []] of [
+  ['Keep most posts, but remove engagment bait, dopamine slop and negativity.', ['bait', 'dopamine', 'negative']],
+  ['Keep almost everything, just hide rage bait and negative stuff', ['bait', 'negative']],
+  ['Show everything except engagement bait and memes', ['bait', 'dopamine']],
+  ['get rid of slop and negativity but leave everything else', ['bait', 'dopamine', 'negative']],
+  ['Let normal posts through, filter out engagement farming and toxic stuff', ['bait', 'negative']],
+  ['less negativity and less engagement bait please', ['bait', 'negative']],
+  ['stop showing me rage bait', ['bait', 'negative']],
+  ['Hide the bait. Keep the rest.', ['bait']],
+  ['no politics, no negativity', ['negative'], ['politics']],
+]) test(rule, () => {
+  assert.ok(keepsMost(rule));
+  assert.deepEqual(splitQuality(parseRule(rule)), { quality: false, avoid, show: [], hide });
+});
+
+test('asking only for something is still strict', () => {
+  for (const rule of ['Only AI labs', 'Only interesting posts that share knowledge. No slop', 'only memes']) assert.ok(!keepsMost(rule), rule);
 });

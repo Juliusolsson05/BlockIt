@@ -2,15 +2,15 @@
 # requires-python = ">=3.11"
 # dependencies = ["onnxruntime", "numpy", "tokenizers<0.23"]
 # ///
-"""Trains the layer that tells posts that teach something from slop.
+"""Trains the small layers that recognise posts that teach something, and three kinds
+of post people want gone.
 
-    uv run scripts/train_quality.py test/posts.json [more.json ...]
+    uv run scripts/train_quality.py
 
-Each file holds {"knowledge": [...], "slop": [...]}. The posts in test/posts.json were
-written for this project, so the shipped weights contain nobody else's words.
+The posts in test/posts.json were written for this project, so the shipped weights
+contain nobody else's words. test/keep-most.json is never trained on.
 """
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -30,23 +30,30 @@ def embed(texts):
     return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
 
 
-files = [json.loads(Path(name).read_text()) for name in sys.argv[1:]]
-good = embed([post for file in files for post in file["knowledge"]])
-bad = embed([post for file in files for post in file["slop"]])
-x = np.vstack([good, bad])
-# Every vector from this model shares a large common part; without it, training is steadier.
-common = x.mean(0)
-x = x - common
-y = np.r_[np.ones(len(good)), np.zeros(len(bad))]
-# Both kinds count equally, although there are more examples of slop.
-weight = np.where(y > 0, 0.5 / len(good), 0.5 / len(bad))
-w, b = np.zeros(x.shape[1]), 0.0
-for _ in range(4000):
-    error = weight * (1 / (1 + np.exp(-(x @ w + b))) - y)
-    w -= 20 * (x.T @ error + 1e-2 * w)
-    b -= 2 * error.sum()
+def train(good, bad, name):
+    """Returns the layer that scores above zero for `good`."""
+    x = np.vstack([good, bad])
+    # Every vector from this model shares a large common part; without it, training is steadier.
+    common = x.mean(0)
+    x = x - common
+    y = np.r_[np.ones(len(good)), np.zeros(len(bad))]
+    # Both kinds count equally, although there are more examples of one.
+    weight = np.where(y > 0, 0.5 / len(good), 0.5 / len(bad))
+    w, b = np.zeros(x.shape[1]), 0.0
+    for _ in range(4000):
+        error = weight * (1 / (1 + np.exp(-(x @ w + b))) - y)
+        w -= 20 * (x.T @ error + 1e-2 * w)
+        b -= 2 * error.sum()
+    b -= common @ w
+    print(f"{name}: {(good @ w + b > 0).sum()}/{len(good)} and {(bad @ w + b <= 0).sum()}/{len(bad)} right (on its own training data)")
+    return {"bias": round(float(b), 4), "weights": [round(float(v), 4) for v in w]}
 
-b -= common @ w
 
-print(f"kept {(good @ w + b > 0).sum()}/{len(good)}, hid {(bad @ w + b <= 0).sum()}/{len(bad)} (on its own training data)")
-(ROOT / "src/quality.json").write_text(json.dumps({"bias": round(b, 4), "weights": [round(v, 4) for v in w]}))
+posts = {kind: embed(list_) for kind, list_ in json.loads((ROOT / "test/posts.json").read_text()).items()}
+fine = np.vstack([posts["knowledge"], posts["ordinary"]])
+layers = {"knowledge": train(posts["knowledge"], posts["slop"], "knowledge")}
+# "Keep most posts, but no ..." must not hide a normal post for teaching nothing, so
+# each thing to avoid is recognised by itself, against ordinary posts.
+for kind in ("bait", "dopamine", "negative"):
+    layers[kind] = train(posts[kind], fine, kind)
+(ROOT / "src/quality.json").write_text(json.dumps(layers))

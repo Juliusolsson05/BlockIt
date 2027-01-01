@@ -68,6 +68,14 @@ function warnIfBlind() {
 }
 const BLIND = 'Nothing is filtered here';
 
+// A feed with nothing in it looks broken, so say that the rule did it.
+const STRICT = 'Your rule hides everything so far';
+function warnIfStrict() {
+  if (root.hasAttribute('data-blockit-paused')) return;
+  if (site.isLimited() && hiddenInARow >= 25 && !shownInFeed.size) notice(STRICT, 'Click the BlockIt icon to loosen it.');
+  else if (said.startsWith(STRICT)) notice('');
+}
+
 // Ends the feed after a set number of items. It also stops when nothing fits for
 // a long time: hidden items never fill the screen, so the site would load forever.
 function stopFeed() {
@@ -123,13 +131,14 @@ async function ask() {
       const answer = await chrome.runtime.sendMessage({ to: 'background', type: 'judge', kind: site.kind, rule, items: batch.map(([, item]) => item) });
       if (answer?.error) { notice('BlockIt could not start', `Nothing is shown until it works. ${answer.error}`, 'Try again', () => location.reload()); break; }
       if (!answer?.verdicts) { notice('Starting BlockIt', 'This takes a few seconds.'); await new Promise((r) => setTimeout(r, 400)); continue; }
-      if (!root.hasAttribute('data-blockit-paused')) notice('');
+      if (!root.hasAttribute('data-blockit-paused') && !said.startsWith(STRICT)) notice('');
       batch.forEach(([card, item], i) => {
         if (waiting.get(card) !== item) return; // changed while we were asking
         waiting.delete(card);
         if (rule === site.rule(settings)) decide(card, answer.verdicts[i].ok ? 'show' : 'hide', `score ${answer.verdicts[i].score.toFixed(1)}`);
       });
       stopFeed();
+      warnIfStrict();
     }
   } catch {
     // Happens in tabs left open while the extension is updated.

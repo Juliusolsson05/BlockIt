@@ -3,7 +3,7 @@
 import * as ort from 'onnxruntime-web/jspi';
 import { Tokenizer } from '@huggingface/tokenizers';
 import { parseRule, expandRule, splitQuality } from './rule.js';
-import quality from './quality.json';
+import layers from './quality.json';
 
 ort.env.wasm.wasmPaths = chrome.runtime.getURL('ort/');
 ort.env.wasm.numThreads = 1;
@@ -13,7 +13,7 @@ const IMAGE = 224, TOKENS = 77;
 const MEAN = [0.48145466, 0.4578275, 0.40821073], SPREAD = [0.26862954, 0.26130258, 0.27577711];
 // Picked with `npm run bench` on real titles; see test/videos.json.
 // A post has no thumbnail to back up its words, so it must fit more clearly.
-const CUTOFF = { show: { video: 1, post: 4 }, hide: 0, quality: 0.06 };
+const CUTOFF = { show: { video: 1, post: 4 }, hide: 0, quality: 0.06, avoid: 0.2 };
 const THUMBNAIL_WEIGHT = 1;
 
 let models, failure;
@@ -91,7 +91,7 @@ function compileRule(kind, text) {
     const all = [...target, ...against];
     const split = (e) => ({ target: e.slice(0, target.length), against: e.slice(target.length) });
     return {
-      kind, wanted, empty: !target.length, quality: Boolean(topics.quality),
+      kind, wanted, empty: !target.length, quality: Boolean(topics.quality), avoid: topics.avoid || [],
       text: split(await embedTexts(all.map((t) => `a ${kind} about ${t}`))),
       thumbnail: kind === 'video' && split(await embedTexts(all.map((t) => `a YouTube thumbnail about ${t}`))),
     };
@@ -110,11 +110,13 @@ function closeness(vector, { target, against }) {
 
 // How much a post teaches. Topic wording cannot measure this, so it is a small
 // trained layer; see scripts/train_quality.py.
-const knowledge = (vector) => quality.weights.reduce((sum, w, i) => sum + w * vector[i], quality.bias);
+const likeness = (layer, vector) => layers[layer].weights.reduce((sum, w, i) => sum + w * vector[i], layers[layer].bias);
 
 function verdict(rule, text, thumbnail) {
+  const worst = Math.max(...rule.avoid.map((kind) => likeness(kind, text)));
+  if (worst > CUTOFF.avoid) return { score: -worst, ok: false };
   if (rule.quality) {
-    const score = knowledge(text);
+    const score = likeness('knowledge', text);
     if (score <= CUTOFF.quality || rule.empty) return { score, ok: score > CUTOFF.quality };
   }
   if (rule.empty) return { score: 0, ok: true };
